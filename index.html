@@ -1143,7 +1143,7 @@
            （紹介人数の項目が無ければ0名として扱う）。
            下の初期値は表示イメージ（紹介人数2名／目的は人脈・友活）で、ログイン後に登録情報の値で判定し直す。 */
         var REFERRAL_COUNT = 2;
-        var MY_TYPES = ["人脈", "友活"];
+        var MY_TYPES = ["人脈", "友活"]; function sharedTypes(p){ return (p.types||[]).filter(function(t){ return MY_TYPES.indexOf(t)!==-1; }); }
         var CASUAL_TYPES = ["友活", "飲み活"];
         function includesCasual(types){
           return (types || []).some(function(t){ return CASUAL_TYPES.indexOf(t) !== -1; });
@@ -1169,7 +1169,7 @@
             btn.className = "pcard" + (d ? " decided" : "");
             btn.innerHTML =
               '<span class="cover '+p.cover+'"><span class="avatar '+p.avatar+'">'+p.initial+'</span>' +
-              '<span class="matchtype">' + p.types.map(function(t){ return '<span class="chip" style="background:rgba(255,255,255,.92);">'+t+'</span>'; }).join("") + '</span></span>' +
+              '<span class="matchtype">' + sharedTypes(p).map(function(t){ return '<span class="chip" style="background:rgba(255,255,255,.92);">'+t+'</span>'; }).join("") + '</span></span>' +
               '<span class="body">' +
                 '<span class="pname">'+p.name+' さん</span>' + scoreBadges(p) +
                 '<span class="ptitle" style="display:block;">'+p.title+'</span>' +
@@ -1231,7 +1231,7 @@
           $("detailBody").innerHTML =
             '<div class="pcard" style="cursor:default; margin-top:6px;">' +
               '<div class="cover '+p.cover+'"><div class="avatar '+p.avatar+'">'+p.initial+'</div>' +
-              '<div class="matchtype">' + p.types.map(function(t){ return '<span class="chip" style="background:rgba(255,255,255,.92);">'+t+'</span>'; }).join("") + '</div></div>' +
+              '<div class="matchtype">' + sharedTypes(p).map(function(t){ return '<span class="chip" style="background:rgba(255,255,255,.92);">'+t+'</span>'; }).join("") + '</div></div>' +
               '<div class="body">' +
                 '<div class="pname">'+p.name+' さん'+scoreBadges(p)+'</div>' +
                 '<div class="ptitle">'+p.title+'</div>' +
@@ -1360,7 +1360,7 @@
             '<span><b style="font-size:16px;">'+p.name+' さん</b>'+scoreBadges(p)+'<br /><span class="small">'+p.title+'<br />'+p.meta+'</span>' +
             (followerBadge(p.snsCounts) ? '<br />'+followerBadge(p.snsCounts) : '') +
             '</span>' +
-            '<span style="margin-left:auto;">'+ p.types.map(chipFor).join(" ") +'</span>' +
+            '<span style="margin-left:auto;">'+ sharedTypes(p).map(chipFor).join(" ") +'</span>' +
           '</div>';
         }
         function reportNoShow(p){
