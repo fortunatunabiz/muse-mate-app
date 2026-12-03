@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script>
+  (function(){var ua=navigator.userAgent.toLowerCase();if(ua.indexOf('line/')>-1&&location.search.indexOf('openExternalBrowser')<0){var sep=location.search?'&':'?';location.replace(location.href.split('#')[0]+sep+'openExternalBrowser=1'+location.hash);}})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ミューズメイト（MUSE MATE）｜個人LP</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f2f4f7; color: #1f2937; font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; line-height: 1.75; }
+  a { color: #2563eb; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 16px 12px 48px; }
+  .logo { font-size: 42px; font-weight: 800; line-height: 1.1; letter-spacing: -1px; }
+  .logo .muse { color: #2563eb; }
+  .logo .m1 { color: #e5484d; } .logo .a1 { color: #22a06b; } .logo .t1 { color: #f472b6; } .logo .e1 { color: #f59e0b; }
+  .logo-sm { font-size: 28px; }
+  .logo-card { background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,.08); display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .logo-sub { color: #6b7280; font-size: 13px; margin-top: 4px; }
+  .sample-badge { border: 1.5px solid #e8590c; color: #e8590c; border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 700; white-space: nowrap; background: #fff; }
+  h1.hero { color: #2563eb; font-size: 28px; line-height: 1.4; margin: 28px 0 10px; }
+  .lead { font-weight: 700; font-size: 17px; margin: 4px 0; }
+  .red { color: #e03131; }
+  .free-box { background: #fff7ed; border: 1.5px solid #f0a832; border-radius: 12px; padding: 16px 18px; margin: 18px 0; font-size: 15px; }
+  .free-box .free { color: #2563eb; font-weight: 800; font-size: 20px; }
+  .switch-label { color: #4b5563; font-size: 14px; margin: 22px 0 10px; }
+  .switcher { display: flex; gap: 10px; flex-wrap: wrap; }
+  .sample-btn { border: 1px solid #d1d5db; background: #fff; border-radius: 999px; padding: 8px 16px; font-size: 15px; font-weight: 700; cursor: pointer; color: #1f2937; }
+  .sample-btn .role { font-weight: 400; font-size: 13px; color: #6b7280; margin-left: 4px; }
+  .sample-btn.active { background: #2563eb; border-color: #2563eb; color: #fff; }
+  .sample-btn.active .role { color: #dbeafe; }
+  .profile-card { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 1px 6px rgba(0,0,0,.10); margin: 16px 0 8px; }
+  .card-head { height: 96px; position: relative; }
+  .card-head.taro { background: linear-gradient(135deg, #2f6fed, #1e50c8); }
+  .card-head.hanako { background: linear-gradient(135deg, #f472b6, #db2777); }
+  .card-tags { position: absolute; top: 12px; right: 12px; display: flex; gap: 6px; }
+  .card-tags span { background: #fff; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; color: #1f2937; }
+  .avatar { width: 76px; height: 76px; border-radius: 50%; border: 4px solid #fff; color: #fff; font-size: 34px; font-weight: 800; display: flex; align-items: center; justify-content: center; position: absolute; left: 20px; bottom: -32px; }
+  .avatar.taro { background: #2563eb; }
+  .avatar.hanako { background: #22a06b; }
+  .card-body { padding: 44px 20px 20px; }
+  .card-name { font-size: 22px; font-weight: 800; margin: 0; }
+  .card-title { font-weight: 700; color: #1e3a8a; margin: 2px 0; }
+  .card-area { color: #6b7280; font-size: 14px; margin: 2px 0 6px; }
+  .top-sns { display: inline-flex; align-items: center; gap: 8px; background: #fff1e6; border: 1px solid #f5c99b; border-radius: 999px; padding: 6px 12px; font-size: 13px; margin: 8px 0 12px; flex-wrap: wrap; }
+  .top-sns .label { color: #e8590c; font-weight: 700; }
+  .top-sns .follow { color: #e8590c; font-weight: 700; }
+  .intro { font-size: 15px; margin: 0 0 12px; }
+  .hash { background: #eef2f7; border-radius: 999px; padding: 4px 10px; font-size: 13px; margin: 2px 4px 2px 0; display: inline-block; }
+  .reason { background: #eef2f7; border-radius: 12px; padding: 14px 16px; margin: 16px 0; }
+  .reason h4 { margin: 0 0 10px; font-size: 16px; }
+  .reason ol { list-style: none; margin: 0; padding: 0; }
+  .reason li { display: flex; gap: 10px; margin: 10px 0; font-size: 14px; }
+  .reason .num { width: 22px; height: 22px; min-width: 22px; border-radius: 50%; background: #f97316; color: #fff; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+  dl.rows { margin: 8px 0 0; }
+  .rows .row { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid #eef1f4; font-size: 14px; }
+  .rows dt { width: 120px; min-width: 120px; color: #6b7280; }
+  .rows dd { margin: 0; }
+  .rows .danger { color: #dc2626; }
+  .sns-chip { background: #eef2f7; border-radius: 999px; padding: 3px 12px; font-size: 13px; margin: 2px 4px 2px 0; display: inline-block; }
+  .card-note { font-size: 13.5px; color: #374151; margin: 10px 0 0; }
+  .section { background: #fff; border: 2px solid #2563eb; border-radius: 16px; padding: 22px; margin: 22px 0; }
+  .section.orange { border-color: #f59e0b; }
+  .section.green { border-color: #22a06b; }
+  .section h3 { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 24px; line-height: 1.5; margin: 0 0 12px; }
+  .section h4 { font-size: 17px; margin: 18px 0 6px; }
+  .section p { font-size: 15px; margin: 10px 0; }
+  .badge { display: inline-block; color: #fff; border-radius: 999px; padding: 4px 14px; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+  .badge.blue { background: #2563eb; } .badge.orange { background: #f59e0b; } .badge.green { background: #22a06b; }
+  .example { background: #fff0f3; border-radius: 12px; padding: 14px 16px; margin: 12px 0; }
+  .example .quote { font-weight: 700; margin: 0 0 6px; }
+  .example .quote::before { content: "●"; color: #2563eb; font-size: 10px; margin-right: 6px; }
+  .example p { font-size: 14px; margin: 0 0 8px; }
+  .chip { display: inline-block; border: 1px solid #cbd5e1; background: #fff; border-radius: 999px; padding: 2px 10px; font-size: 12px; margin: 2px 4px 0 0; }
+  .chip.blue { color: #2563eb; border-color: #2563eb; }
+  .chip.red { color: #dc2626; border-color: #dc2626; }
+  .note { font-size: 14px; }
+  .gen-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+  @media (max-width: 560px) { .gen-grid { grid-template-columns: 1fr; } }
+  .gen-card { background: #f1f3f5; border-radius: 12px; padding: 14px; font-size: 14px; }
+  .gen-card.next { background: #fff7ed; border: 1.5px solid #f59e0b; }
+  .gen-card .gen-label { font-weight: 700; color: #4b5563; font-size: 13px; }
+  .gen-card .gen-title { font-weight: 800; font-size: 16px; margin: 2px 0 6px; }
+  .gen-card.next .gen-title { color: #e8590c; }
+  .sns-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+  @media (max-width: 560px) { .sns-grid { grid-template-columns: 1fr; } }
+  .sns-card { background: #f1f3f5; border-radius: 12px; padding: 18px 12px; text-align: center; font-size: 14px; }
+  .sns-icon { width: 46px; height: 46px; border-radius: 10px; margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 26px; font-weight: 800; }
+  .sns-icon.fb { background: #1877f2; }
+  .sns-icon.ig { background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af); }
+  .sns-icon.th { background: #111; }
+  .sns-card h4 { margin: 0 0 6px; font-size: 16px; }
+  .age-list { list-style: none; padding: 0; margin: 12px 0; }
+  .age-list li { margin: 12px 0; font-size: 15px; padding-left: 18px; position: relative; }
+  .age-list li::before { content: "•"; color: #22a06b; position: absolute; left: 0; font-weight: 800; }
+  .age-foot { border-top: 1px solid #e5e7eb; margin-top: 14px; padding-top: 12px; font-size: 14px; }
+  table.price { width: 100%; border-collapse: collapse; font-size: 14px; margin: 14px 0; }
+  table.price th { text-align: left; color: #6b7280; font-weight: 700; border-bottom: 1px solid #e5e7eb; padding: 8px; }
+  table.price td { padding: 10px 8px; border-bottom: 1px solid #eef1f4; vertical-align: top; }
+  table.price tr.muse-mate td { background: #fff7ed; font-weight: 700; }
+  table.price tr.muse-mate td.price-free { color: #e8590c; font-weight: 800; }
+  .footnotes { list-style: none; padding: 0; margin: 10px 0; font-size: 12.5px; color: #6b7280; }
+  .footnotes li { margin: 8px 0; padding-left: 14px; position: relative; }
+  .footnotes li::before { content: "•"; position: absolute; left: 0; }
+  .check-date { font-size: 12.5px; color: #6b7280; }
+  .install-steps { margin: 12px 0; padding-left: 22px; font-size: 15px; }
+  .install-steps li { margin: 6px 0; }
+  .code-box { text-align: center; background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; margin: 16px 0; }
+  .code-box .code-label { font-size: 14px; color: #4b5563; }
+  .code-box .code { font-size: 30px; font-weight: 800; letter-spacing: 3px; margin: 6px 0; }
+  .code-box p { font-size: 14px; margin: 6px 0 0; }
+  .install-btn { display: block; text-align: center; background: linear-gradient(180deg, #2f6fed, #1d4ed8); color: #fff; font-weight: 800; font-size: 18px; padding: 14px; border-radius: 12px; text-decoration: none; margin: 16px 0; }
+  .flow-label { color: #4b5563; font-size: 14px; }
+  .step { display: flex; gap: 12px; margin: 18px 0; }
+  .step-num { width: 34px; height: 34px; min-width: 34px; border-radius: 50%; background: #2563eb; color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+  .step h4 { margin: 0 0 4px; font-size: 17px; }
+  .step p { margin: 0; font-size: 15px; }
+  .flow-note { font-size: 13.5px; color: #4b5563; }
+  .line-btn { display: block; text-align: center; background: #06c755; color: #fff; font-weight: 800; font-size: 19px; padding: 16px; border-radius: 999px; text-decoration: none; margin: 22px 0 8px; }
+  footer { text-align: center; margin-top: 30px; color: #6b7280; font-size: 14px; }
+  footer .logo { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="logo-card">
+    <div>
+      <div class="logo"><span class="muse">Muse</span> <span class="m1">M</span><span class="a1">a</span><span class="t1">t</span><span class="e1">e</span></div>
+      <div class="logo-sub">ミューズメイト</div>
+    </div>
+    <span class="sample-badge">個人LPサンプル</span>
+  </header>
+
+  <h1 class="hero">MUSE連動で、〜系に終止符！</h1>
+  <p class="lead">ビジネス系、出会い系、etc… なぜ分けていた？</p>
+  <p class="lead">これからは、自分のリアルな要望に合わせて繋げてくれる、<span class="red">次世代パーソナライゼーション型！</span></p>
+
+  <div class="free-box">MUSE MATEは<span class="free">永久無料</span>です。登録も、Muse連動も、提案も（テスト期間中の2026年12月までは1日1名）、承認後の連絡先交換も、ずっと0円。他社のような月額料金や、メッセージのやりとりへの課金はありません（下の「料金の他社比較」をご覧ください）。</div>
+
+  <p class="switch-label">下記２名はサンプル表示です。</p>
+  <div class="switcher" role="group" aria-label="サンプルの対象">
+    <button type="button" class="sample-btn active" data-target="profile-taro" aria-pressed="true">山田太郎さん<span class="role">経営者</span></button>
+    <button type="button" class="sample-btn" data-target="profile-hanako" aria-pressed="false">山田花子さん<span class="role">フリーランスデザイナー</span></button>
+  </div>
+
+  <article class="profile-card" id="profile-taro" aria-label="プロフィールカード">
+    <div class="card-head taro">
+      <div class="card-tags"><span>人脈</span><span>友活</span><span>飲み活</span></div>
+      <div class="avatar taro">山</div>
+    </div>
+    <div class="card-body">
+      <h2 class="card-name">山田太郎</h2>
+      <p class="card-title">ヤマダホールディングス代表取締役社長</p>
+      <p class="card-area">東京都（関東）</p>
+      <div class="top-sns"><span class="label">一番フォロワーの多いSNS</span><span>Instagram</span><span class="follow">フォロワー 12,300人</span></div>
+      <p class="intro">人材派遣会社を10年経営しています。あらたな事業を模索しており、様々な業種の方とお話したり繋がったりしてヒントを探したいと考えています。気軽にオンラインミーティングしませんか？対面で会えたら売れいいです。</p>
+      <div><span class="hash">#人材派遣</span><span class="hash">#経営者</span><span class="hash">#新規事業</span><span class="hash">#読書</span><span class="hash">#オンラインミーティング</span></div>
+      <div class="reason">
+        <h4>提案した理由</h4>
+        <ol>
+          <li><span class="num">1</span><span>マッチングの目的が「人脈」「友活」「飲み活」で、様々な業種の方とつながって新たな事業のヒントを探したい方と合いやすいためです</span></li>
+          <li><span class="num">2</span><span>エリアが東京都（関東）で、オンラインミーティングにも対面にも対応しやすく、会う調整がしやすいためです</span></li>
+          <li><span class="num">3</span><span>経歴と希望から相性が良い：人材業界で長く経営に携わり、挑戦を続ける方や読書好きな方と事業の話が広がりやすいためです</span></li>
+        </ol>
+      </div>
+      <dl class="rows">
+        <div class="row"><dt>性別</dt><dd>男性</dd></div>
+        <div class="row"><dt>MBTI</dt><dd>建築家</dd></div>
+        <div class="row"><dt>動物占い</dt><dd>狼</dd></div>
+        <div class="row"><dt>業種・職種</dt><dd>人材サービス ／ 経営・役員</dd></div>
+        <div class="row"><dt>経歴</dt><dd>某大手人材会社 20年勤務<br>人材派遣会社 経営10年</dd></div>
+        <div class="row"><dt>知り合いたい人</dt><dd>挑戦を続けている方。読書の好きな方。</dd></div>
+        <div class="row"><dt>知り合いたくない人</dt><dd class="danger">自分のビジネスが世界一と考えている人。自由意志のない営業マン。</dd></div>
+        <div class="row"><dt>SNS</dt><dd><span class="sns-chip">Facebook</span><span class="sns-chip">Instagram</span><span class="sns-chip">X</span><span class="sns-chip">Litlink</span><p class="card-note">登録したSNSは、名前が並ぶだけではありません。<strong>Facebook・Instagram・Threadsの内容も、Muse同士のすり合わせの材料になります。</strong></p></dd></div>
+      </dl>
+    </div>
+  </article>
+
+  <article class="profile-card" id="profile-hanako" aria-label="プロフィールカード" style="display:none">
+    <div class="card-head hanako">
+      <div class="card-tags"><span>友活</span><span>恋活</span><span>飲み活</span></div>
+      <div class="avatar hanako">山</div>
+    </div>
+    <div class="card-body">
+      <h2 class="card-name">山田花子</h2>
+      <p class="card-title">フリーランスデザイナー</p>
+      <p class="card-area">神奈川県（関東）</p>
+      <div class="top-sns"><span class="label">一番フォロワーの多いSNS</span><span>Instagram</span><span class="follow">フォロワー 24,800人</span></div>
+      <p class="intro">フリーランスでデザインの仕事をしています。仕事の話はもちろん、趣味の話でゆるくつながれる方と出会えたら嬉しいです。</p>
+      <div><span class="hash">#デザイン</span><span class="hash">#カフェ巡り</span><span class="hash">#写真</span><span class="hash">#ワイン</span></div>
+      <div class="reason">
+        <h4>提案した理由</h4>
+        <ol>
+          <li><span class="num">1</span><span>目的に「恋活」が含まれており、趣味や日常の話をしながら、仕事の顔とは違う一面も知り合える関係を望む方と合いやすいためです</span></li>
+          <li><span class="num">2</span><span>エリアが神奈川県（関東）で、関東エリアの方と行き来しやすい距離のためです</span></li>
+          <li><span class="num">3</span><span>SNSの要約から相性が良い：デザインやカフェ巡り、写真の発信から、ものづくりの話が合いやすいためです</span></li>
+        </ol>
+      </div>
+      <dl class="rows">
+        <div class="row"><dt>性別</dt><dd>女性</dd></div>
+        <div class="row"><dt>MBTI</dt><dd>運動家</dd></div>
+        <div class="row"><dt>動物占い</dt><dd>子守熊</dd></div>
+        <div class="row"><dt>業種・職種</dt><dd>IT・デザイン ／ デザイナー</dd></div>
+        <div class="row"><dt>経歴</dt><dd>フリーランスデザイナーとして活動中</dd></div>
+        <div class="row"><dt>知り合いたい人</dt><dd>趣味の合う友人。デザインやものづくりの話ができる方。</dd></div>
+        <div class="row"><dt>知り合いたくない人</dt><dd class="danger">連絡が極端に遅い方、ドタキャンを繰り返す方。</dd></div>
+        <div class="row"><dt>SNS</dt><dd><span class="sns-chip">Instagram</span><span class="sns-chip">Threads</span><span class="sns-chip">Note</span><span class="sns-chip">Canva</span><p class="card-note">登録したSNSは、名前が並ぶだけではありません。<strong>Facebook・Instagram・Threadsの内容も、Muse同士のすり合わせの材料になります。</strong></p></dd></div>
+      </dl>
+    </div>
+  </article>
+
+  <section class="section" aria-label="MUSE MATEの使い方">
+    <span class="badge blue">使い方</span>
+    <h3>MUSE MATEの使い方</h3>
+    <p><strong>条件を自分で細かく入力し直す必要はありません。自分のミューズに声をかけるだけ</strong>で、希望に合わせて提案を絞れるようになります。「こんな人を紹介して」と、いつもの言葉で伝えてください。あなたのMuseが条件を受け取り、すり合わせに反映します。</p>
+    <div class="example">
+      <p class="quote">「MBTIが表示されていて、20〜30歳で恋活している異性を紹介して」</p>
+      <p>MBTIを表示している方の中から、20〜30歳・恋活目的の異性を絞って提案します。性格の相性も見ながらご紹介します。</p>
+      <div><span class="chip blue">MBTI表示あり</span><span class="chip">20〜30歳</span><span class="chip red">恋活</span><span class="chip">異性</span></div>
+    </div>
+    <div class="example">
+      <p class="quote">「30〜40歳で、バツイチの婚活している異性を紹介して」</p>
+      <p>30〜40歳で、離婚歴があり婚活中の異性を絞って提案します。人生経験も含めて、価値観の合う方をご紹介します。</p>
+      <div><span class="chip">30〜40歳</span><span class="chip">バツイチ</span><span class="chip red">婚活</span><span class="chip">異性</span></div>
+    </div>
+    <div class="example">
+      <p class="quote">「人脈を広げたくて、リファーラルし合える相手を紹介して」</p>
+      <p>人脈目的の方の中から、お互いに紹介し合える＝リファーラルし合える相手を絞って提案します。仕事のつながりが広がる出会いをご紹介します。</p>
+      <div><span class="chip">人脈</span><span class="chip">リファーラル</span><span class="chip">紹介し合える相手</span></div>
+    </div>
+    <div class="example">
+      <p class="quote">「スポーツしている20〜40歳の人を紹介して」</p>
+      <p>20〜40歳で、スポーツをしている方を絞って提案します。SNSの投稿から読み取れる活動の雰囲気も踏まえて、アクティブな方をご紹介します。</p>
+      <div><span class="chip">20〜40歳</span><span class="chip">スポーツ</span><span class="chip">アクティブ</span></div>
+    </div>
+    <div class="example">
+      <p class="quote">「イベント（合コン）を主催している主催者を紹介して」</p>
+      <p>イベントや合コンを主催している主催者の方を絞って提案します。人を集めるのが得意な方との出会いをご紹介します。</p>
+      <div><span class="chip">イベント主催者</span><span class="chip">合コン</span><span class="chip">主催者</span></div>
+    </div>
+    <div class="example">
+      <p class="quote">「一緒にイベントを企画してくれそうな人を紹介して」</p>
+      <p>一緒にイベントを企画してくれそうな方を絞って提案します。企画や運営に前向きな方との出会いをご紹介します。</p>
+      <div><span class="chip">イベント企画</span><span class="chip">一緒に企画</span><span class="chip">人脈</span></div>
+    </div>
+    <div class="example">
+      <p class="quote">「フォロワー１万人以上の人を紹介して」</p>
+      <p>登録したSNSの中で、フォロワーが１万人以上の方を絞って提案します。発信力のある方との出会いをご紹介します。</p>
+      <div><span class="chip">フォロワー１万人以上</span><span class="chip">SNS</span><span class="chip">人脈</span></div>
+    </div>
+    <p class="note"><strong>※ 対象が見つからないときは</strong> ― 上の例に限らず、条件に合う方が見つからない場合は、あなたのMuseがまず持ち主のあなたへ確認し、了承があれば<strong>年齢やエリアなどの条件を広げて探し直します</strong>。また、すり合わせはミューズ同士のやり取りですので、「年齢が少し外れても大丈夫ですか」のような確認を、<strong>要約情報の範囲で相手のミューズへ聞くこともできます</strong>。その際、本名や連絡先は出しません。相手から返ってくるのは<strong>可否だけ</strong>ですので、安心してお任せいただけます。</p>
+    <p class="note">声のかけ方は自由です。年齢・目的・エリア・MBTIなど、気になる条件を<strong>言葉で伝えるだけ</strong>で大丈夫です。条件はいつでも変更でき、変更は次の提案から反映されます。</p>
+    <p class="note">※人脈拡大を目的とした利用者は、無料ではエリアを絞ることは出来ません。</p>
+  </section>
+
+  <section class="section orange" aria-label="マッチングの世代の進化">
+    <span class="badge orange">次世代のマッチング</span>
+    <h3>3ステップの時代から。そして次は、ビッグデータも交えてバックグラウンドで一人ひとりに合わせてくれる「パーソナライゼーション型」です</h3>
+    <p>マッチングの仕組みは、世代ごとに進化してきました。MUSE MATEは、その先にある<strong>次世代型</strong>です。表では、あなたは探したり比べたりしなくて大丈夫です。裏側（バックグラウンド）では、あなたのMuseがずっとあなたに合わせて調整を続けています。</p>
+    <div class="gen-grid">
+      <div class="gen-card">
+        <div class="gen-label">2世代前</div>
+        <div class="gen-title">3ステップ</div>
+        <p>プロフィールを見てスワイプし、承認を待ち、メッセージをやり取りしてからようやく連絡先を交換する。つながるまでに手間と時間がかかるのが当たり前でした。</p>
+      </div>
+      <div class="gen-card">
+        <div class="gen-label">1世代前</div>
+        <div class="gen-title">1ステップ</div>
+        <p>スワイプも承認待ちもメッセージのやり取りもなく、気になる人がいたらその場ですぐつながれる。速さは大きく進化しましたが、相手を選ぶのは自分の目と勘だけでした。</p>
+      </div>
+      <div class="gen-card next">
+        <div class="gen-label">次世代 ― MUSE MATE</div>
+        <div class="gen-title">パーソナライゼーション型</div>
+        <p>パーソナライゼーション型です。あなたのMuseが相手のMuseと事前にすり合わせ、目的・条件・SNSの雰囲気まで踏まえて<strong>一人ひとりに合わせて選ぶ</strong>ことで、さらに登録情報やSNS、希望条件などの<strong>ビッグデータも交えて、バックグラウンドで常に照らし合わせ</strong>ます。あなたが探さなくても、あなたに合う相手を先回りしてご案内します。</p>
+      </div>
+    </div>
+    <p><strong>ただ速いだけではありません。</strong>探す・比べる・絞り込む作業は、すべてバックグラウンドでMuseがあなたに合わせて調整します。あなたがすることは、届いた提案を見るだけです。提案は、テスト期間中の2026年12月までは1日1名です。数ではなく、ビッグデータも交えて裏側で吟味された、あなたのためだけの出会いをお届けします。</p>
+  </section>
+
+  <section class="section" aria-label="SNSの情報も踏まえた紹介">
+    <span class="badge blue">MUSE MATEの特長</span>
+    <h3>Facebook・Instagram・Threads・SNSの情報も踏まえて繋ぎます</h3>
+    <p>MUSE MATEの提案は、登録フォームの文面だけで決めるのではありません。あなたが登録した<strong>Facebook・Instagram・Threads</strong>の情報を、あなたのMuseが要約して預かり、相手のMuseとのすり合わせに使います。SNSから伝わる趣味・活動・人柄の雰囲気まで含めて判断するので、「プロフィールは地味でも、実際の活動は魅力的」な方が</p>
+    <div class="sns-grid">
+      <div class="sns-card">
+        <div class="sns-icon fb">f</div>
+        <h4>Facebook</h4>
+        <p>仕事・経歴や、実名での活動・所属コミュニティから、信頼感と「どんな仕事の人か」を読み取ります。</p>
+      </div>
+      <div class="sns-card">
+        <div class="sns-icon ig">◎</div>
+        <h4>Instagram</h4>
+        <p>写真の世界観や投稿から、趣味・ライフスタイル・休日の過ごし方など、暮らしの雰囲気を読み取ります。</p>
+      </div>
+      <div class="sns-card">
+        <div class="sns-icon th">@</div>
+        <h4>Threads</h4>
+        <p>日々のつぶやきから、考え方や言葉の温度感など、その人らしい人柄を読み取ります。</p>
+      </div>
+    </div>
+    <p>相手に渡るのは、Museが作る<strong>要約と雰囲気だけ</strong>です。SNSのURLそのものや本名・連絡先が、承認前に相手へ渡ることはありません。登録するSNSが多いほど、すり合わせの材料が増え、ご紹介の精度が上がります。</p>
+    <p>運営に届くのも、参加フォームにご記入いただいた情報だけです。参加フォーム以外の個人情報がMUSE MATE運営に届くことはありません。あなたと、あなたのミューズとの会話が運営に届くこともありませんので、安心してお使いください。</p>
+  </section>
+
+  <section class="section green" aria-label="年齢確認について">
+    <span class="badge green">安心のための仕組み</span>
+    <h3>年齢確認は、あなたのミューズが担当します</h3>
+    <p>MUSE MATEは、安心してご利用いただくため、参加者全員が<strong>成人（18歳以上）</strong>であることを確認しています。確認を担当するのは運営ではなく、<strong>あなた自身のMuse</strong>です。</p>
+    <ul class="age-list">
+      <li><strong>年齢がおおむね分かる方は、審査なしでそのまま利用できます。</strong>登録フォームの年代と、Facebook・Instagramなど登録したSNSの情報から、あなたのMuseが成人かどうかを判断します。面倒な手続きはありません。</li>
+      <li><strong>年齢が分からない方には、あなたのMuseが声をかけます。</strong>「年齢確認のために、本人確認書類の画像を送ってください」と、あなたのMuseからお願いが届きます。運転免許証やマイナンバーカードなど、年齢の分かる書類を送っていただければ、確認でき次第ご利用いただけます。</li>
+    </ul>
+    <p class="age-foot">運営や相手に渡るのは、<strong>「成人確認済み」という結果だけ</strong>です。生年月日そのものや、送っていただいた書類の内容が相手に渡ることはありません。書類は年齢の確認のためだけに使います。</p>
+  </section>
+
+  <section class="section green" aria-label="料金の他社比較">
+    <span class="badge green">料金について</span>
+    <h3>MUSE MATEは、永久無料です</h3>
+    <p>登録も、Muse同士のすり合わせも、提案も（テスト期間中の2026年12月までは1日1名）、承認後の連絡先交換も、<strong>すべて無料で、ずっと0円</strong>です。月額料金はもちろん、成約手数料や紹介料もいただきません。下の表は、主なマッチングサービスの料金を、各社の公式ページ等で確認して比べたものです（2026年11月29日確認）。</p>
+    <table class="price">
+      <thead>
+        <tr><th>サービス</th><th>料金</th><th>備考</th></tr>
+      </thead>
+      <tbody>
+        <tr class="muse-mate"><td>MUSE MATE</td><td class="price-free">永久無料（0円）</td><td>月額料金なし。メッセージ課金も、成約手数料もありません</td></tr>
+        <tr><td>◯enta（ビジネス系）</td><td>基本無料 ＋ 有料プラン月額1,000〜5,000円</td><td>審査制。無料プランは月間のマッチング上限10人などの制限あり</td></tr>
+        <tr><td>◯ig ◯dvance（ビジネス系）</td><td>月額3,300円</td><td>中小企業向け。取引金融機関の承認を受けた法人・個人事業主が対象</td></tr>
+        <tr><td>◯izOn!（ビジネス系）</td><td>完全無料</td><td>経営者・役員・個人事業主・フリーランス限定の完全審査制</td></tr>
+        <tr><td>異業種・ビジネス交流会</td><td>1回 3,000〜5,000円</td><td>都度払い。月4回参加すれば、月1.2万〜2万円ほどになります</td></tr>
+        <tr><td>◯airs</td><td>男性 月額4,100円〜</td><td>女性は基本機能無料。男性はメッセージのやりとりから有料</td></tr>
+        <tr><td>◯ith</td><td>男性 月額4,260円</td><td>女性は全機能無料。男性はメッセージのやりとりから有料</td></tr>
+        <tr><td>◯miai</td><td>男性 月額4,400円</td><td>女性は基本機能無料（公式ヘルプ準拠）。無料会員はメッセージ送信1通目まで</td></tr>
+        <tr><td>◯ップル</td><td>男性 月額4,400円〜</td><td>女性はシンプルプランの機能が無料。マッチングまで無料、メッセージから有料</td></tr>
+      </tbody>
+    </table>
+    <ul class="footnotes">
+      <li>恋活・婚活アプリの料金は、1ヶ月プラン・Web（クレジットカード）決済の税込価格です。いずれも登録・検索・マッチングまでは無料で、メッセージのやりとりから有料（男性）という仕組みです。長期プランでは月額が下がります。</li>
+      <li>交流会の相場は、東京で開催される有料の経営者・異業種交流会34件の集計（中央値4,000円）によるものです。地域や形式によって変わります。</li>
+      <li>料金は変更されることがあります。最新の料金は各サービスの公式ページをご確認ください。なお、ONLYSTORY／チラCEOは公式に料金非公開（要問合せ）のため、この表には含めていません。</li>
+    </ul>
+    <p class="check-date">2026年11月29日確認</p>
+  </section>
+
+  <section class="section" aria-label="Museのインストール">
+    <h3>MUSE MATEは「Muse」の上で動いています</h3>
+    <p>MUSE MATEは、AIアシスタント<strong>「Muse（ミューズ）」</strong>同士が連携する仕組みをベースに設計されています。参加には、まずあなたのスマートフォンにMuseをインストールしていただきます。あなたのMuseがプロフィールと、Facebook・Instagram・Threadsなど登録したSNSの要約を預かり、相手のMuseと事前にすり合わせを行います。</p>
+    <ol class="install-steps">
+      <li>Museをインストールする</li>
+      <li>アカウントを作成する</li>
+      <li>紹介コードの欄に、下のコードを入力する</li>
+      <li>あとは、Museに「ミューズメイト」と送信すれば連動する</li>
+    </ol>
+    <div class="code-box">
+      <div class="code-label">紹介コード（MUSE MATEのコード）</div>
+      <div class="code">L5C12V</div>
+      <p>インストールのときに<strong>MUSE MATEの紹介コードを入力すると、10億トークンもらえてオトクです</strong>。このコードは全てのLPで共通で、LPの主のコードではありません。コードを入力せずに進めると特典は受けられませんので、忘れずに入力してください。</p>
+    </div>
+    <a class="install-btn" href="#store-chooser">Museをインストールする</a>
+    <p>ボタンを押すと、お使いの端末に合わせて、<strong>iPhone／iPadの方はApp Store</strong>、<strong>Androidの方はGoogle Play</strong>の「Muse from Meta」のインストール画面が開きます。インストールのあと、紹介コード「L5C12V」の入力をお忘れなく。</p>
+    <p id="store-chooser">パソコンから開いている方、機種が自動で切り替わらないときは、こちらからお使いの端末のストアを選んでください：<br><a href="https://apps.apple.com/jp/app/muse-from-meta/id6760173601">iPhone／iPad（App Store）</a> ／ <a href="https://play.google.com/store/apps/details?id=com.facebook.aura">Android（Google Play）</a></p>
+  </section>
+
+  <section class="section" aria-label="MUSE MATEの参加の流れ">
+    <p class="flow-label">参加の流れ</p>
+    <h3>MUSE MATEの参加の流れ</h3>
+    <div class="step">
+      <div class="step-num">1</div>
+      <div><h4>参加の第一歩</h4><p>下記ボタンの公式LINEを追加します。</p></div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div><h4>Museをインストール</h4><p>MUSE MATEはMuse同士の連携がベースです。あなたの相棒になるMuseをインストールし、アカウントを作成します。紹介コードの欄には、MUSE MATEの紹介コード（L5C12V）を入力すると10億トークンもらえてオトクです。</p></div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div><h4>MUSE MATEに参加登録</h4><p>公式LINEの追加が済んだら、案内に沿ってフォームに入力し、MUSE MATEに参加します。フォーム送信後、２４時間以内にIDとパスワードが公式ラインに届きます。あわせて、あなたのMuseが年齢確認を行います。SNS等により年齢がおおむね分かる方は審査なしでそのまま進み、分からない方には、あなたのMuseから本人確認書類の送付をお願いする声がかかります。</p></div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div><h4>Muse連動</h4><p>目的（友活・恋活・婚活・飲み活・人脈）の一致を最優先に、「知り合いたい人／知り合いたくない人」の条件やエリアを照らし合わせます。SNSから読み取れる趣味・活動・人柄の雰囲気も踏まえてご紹介します。これらをビッグデータも交えてバックグラウンドで照らし合わせ、あなた一人ひとりに合わせてご案内するのが、次世代の「パーソナライゼーション型」です。候補の提案は、テスト期間中は1日1名ずつ届きます。</p></div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div><h4>双方の承認でマッチング</h4><p>プロフィールカードを見て、双方が「興味あり」を選んだときだけ成立します。承認が取れた方とは、連絡先を交換できます。</p></div>
+    </div>
+    <p class="flow-note">※人脈同士はオンラインミーティング調整に移ります</p>
+    <a id="line-join-btn" class="line-btn" href="https://lin.ee/CgkOChp">公式ラインから参加する</a>
+  </section>
+
+  <footer>
+    <div class="logo logo-sm"><span class="muse">Muse</span> <span class="m1">M</span><span class="a1">a</span><span class="t1">t</span><span class="e1">e</span></div>
+    <p>ミューズメイト ― Muse同士がつなぐ、ご縁のマッチング</p>
+  </footer>
+
+</div>
+<script>
+(function(){
+  var params = new URLSearchParams(window.location.search);
+  var u = params.get('u');
+  var btn = document.getElementById('line-join-btn');
+  if (btn) {
+    btn.href = u ? u : 'https://lin.ee/CgkOChp';
+  }
+  var btns = document.querySelectorAll('.sample-btn');
+  function show(id) {
+    document.querySelectorAll('.profile-card').forEach(function(c) {
+      c.style.display = (c.id === id) ? '' : 'none';
+    });
+    btns.forEach(function(b) {
+      var active = b.getAttribute('data-target') === id;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+  btns.forEach(function(b) {
+    b.addEventListener('click', function() { show(b.getAttribute('data-target')); });
+  });
+})();
+</script>
+</body>
+</html>
