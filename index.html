@@ -616,7 +616,7 @@
             </div>
             <div class="consent-box" id="consentText">ミューズメイト
 1. この依頼を受けたら、まず運営へ承諾を知らせるために、自分の参加IDを入れた次のURLを開いてください：https://script.google.com/macros/s/AKfycbwbD_aBNz0eadNpHkVSTuHBnA44gNXNiFRlD5yMEAFTuNPR9jWLKB_wsIgX6ZMzVkcfXg/exec?type=consent&id=（あなたの参加ID）
-2. MUSE MATEアプリに新しい提案が届いていないか定期的に確認して、あったら私に知らせてください
+2. 毎日17時に、次のURLを開いて、私への新しい提案と、運営からの連絡事項（画像やリンクが付いている場合はそれも）を確認し、あったら私に知らせてください：https://script.google.com/macros/s/AKfycbwbD_aBNz0eadNpHkVSTuHBnA44gNXNiFRlD5yMEAFTuNPR9jWLKB_wsIgX6ZMzVkcfXg/exec?type=check&id=（あなたの参加ID）&pw=（あなたの参加者PW）
 3. 私がプロフィールや希望の変更を伝えたら、その内容を運営の受け口へ送ってください
 4. すり合わせに必要な範囲で、私の登録情報の要約（本名や連絡先は除きます）を運営と共有して構いません
 5. 今後のミーティング形式での日程調整のために、私のGoogleカレンダーの空き状況を確認できるよう、設定を手伝ってください
@@ -640,7 +640,7 @@
           <div class="foot" id="detailFoot"></div>
         </div>
 
-        <!-- match overlay -->
+        <div class="overlay" id="demoOverlay"><div class="sheet"><div class="grab"></div><h3 style="margin:2px 0 10px;">デモ画面</h3><div id="demoBody"></div><button class="btn ghost" id="demoClose" type="button" style="width:100%; margin-top:12px;">閉じる</button></div></div><!-- match overlay -->
         <div class="overlay" id="matchOverlay" role="dialog" aria-modal="true">
           <div class="colorbar" aria-hidden="true"><span class="c1"></span><span class="c2"></span><span class="c3"></span><span class="c4"></span><span class="c5"></span></div>
           <div class="scroll" id="matchBody" style="padding-top:10px;"></div>
@@ -678,7 +678,7 @@
         "use strict";
         var proposals = [
           {
-            id:"p1", initial:"あ", cover:"female", avatar:"a1", genderLabel:"女性",
+            id:"p1",demo:true, initial:"あ", cover:"female", avatar:"a1", genderLabel:"女性",
             name:"あかり", title:"カフェ経営 ／ 地域イベント主催",
             meta:"30代 ・ 東京都 新宿区", types:["人脈","友活"],
             intro:"新宿で小さなカフェを営みながら、地域の交流イベントを開いています。事業者同士で情報交換できる方、イベントでご一緒できる方とつながりたいです。",
@@ -935,7 +935,7 @@
           var ct = $("consentText");
           if(ct){
             if(!ct.getAttribute("data-template")) ct.setAttribute("data-template", ct.textContent);
-            ct.textContent = ct.getAttribute("data-template").replace(/（あなたの参加ID）/g, id);
+            ct.textContent = ct.getAttribute("data-template").replace(/（あなたの参加ID）/g, id).replace(/（あなたの参加者PW）/g, myPw);
           }
           // エリア検索（有料オプション）は加入者だけに表示：登録情報の有効期限で判定し直す
           if(typeof applyAreaExpiryFromProfile === "function") applyAreaExpiryFromProfile(p);
@@ -964,7 +964,7 @@
             profileRefreshing = false;
             var prof = normalizeProfile(data);
             if(prof){
-              applyProfile(prof, myId);
+              applyProfile(prof, myId); loadRealProposals();
               if(manual) toast("登録情報を読み直しました");
             } else if(manual){
               toast("登録情報を取得できませんでした");
@@ -1014,7 +1014,7 @@
               try{ fetch(API_BASE + "?type=login&id=" + encodeURIComponent(id)).catch(function(){}); }catch(ignore){}
               $("tabbar").classList.add("show");
               showScreen("home");
-              toast("ログインしました");
+              toast("ログインしました"); loadRealProposals(); showDemoIfFirstLogin();
             } else {
               // 受け口が返した理由に応じて、正確な案内を出す
               var code = data && data.error ? String(data.error) : "";
@@ -1151,13 +1151,13 @@
         function limitWithCasual(){ return Math.min(2 + REFERRAL_COUNT, 5); }
         function limitSeriousOnly(){ return Math.min(1 + Math.floor(REFERRAL_COUNT / 5), 5); }
         function dailyLimit(){ return includesCasual(MY_TYPES) ? limitWithCasual() : limitSeriousOnly(); }
-        function renderProps(){
+        function loadRealProposals(){if(!myId||!myPw)return;fetch(API_BASE+"?type=check&id="+encodeURIComponent(myId)+"&pw="+encodeURIComponent(myPw)).then(function(r){return r.json();}).then(function(d){var arr=(d&&d.proposals)||[];var i;for(i=arr.length-1;i>=0;i--){var rec=arr[i];var pf=rec.profile||{};var g=pf.gender==="女性"?"female":(pf.gender==="男性"?"male":"gender");var area=(pf.prefecture||"")+(pf.city?"・"+pf.city:"");var ageText=(typeof pf.age==="number")?pf.age+"歳":(pf.age||"");var types=[];if(Array.isArray(pf.types)){types=pf.types;}else if(pf.types){types=String(pf.types).split(/[・、,]/).map(function(s){return s.trim();}).filter(function(s){return s;});}var memo=String(rec.memo||"").replace(/現在は試験的に運営しているため[^。]*。?/g,"").trim();var reasons=[];if(memo){var idx=memo.indexOf("理由：");reasons=[idx>=0?memo.slice(idx+3).trim():memo];}var sns=pf.sns||{};function sn(v){if(typeof v==="number")return v;if(v&&typeof v==="object"){if(typeof v.followTotal==="number")return v.followTotal;if(typeof v.follow==="number")return v.follow;if(typeof v.followers==="number")return v.followers;}return 0;}var counts={};[["Instagram",["Instagram","instagram"]],["Threads",["Threads","threads"]],["X",["X","x","Twitter","twitter"]],["Facebook",["Facebook","facebook"]],["公式LINE",["公式LINE","LINE","line"]]].forEach(function(pr){var n=0;pr[1].forEach(function(k){if(sns[k]!=null)n=sn(sns[k]);});counts[pr[0]]=n;counts[pr[1][1]]=n;});var obj={id:"r"+rec.recordId,recordId:rec.recordId,date:rec.date||"",name:pf.name||"",initial:(pf.name||"").slice(0,1),gender:g,genderLabel:pf.gender||"",age:pf.age,area:area,title:pf.title||"",meta:ageText?(ageText+"・"+area):area,types:types,intro:pf.intro||"",want:pf.want||"",career:pf.career||"",tags:[],reasons:reasons,connect:"line",avatar:g==="female"?"a1":(g==="male"?"a2":"a3"),cover:g,img:pf.imageUrl||"",snsCounts:counts,sns:["Instagram","Threads","X","Facebook","公式LINE"].filter(function(k){return counts[k]>0;}),meetingTool:"",alreadyInterested:false};var exists=false;proposals.forEach(function(p){if(p.id===obj.id)exists=true;});if(!exists)proposals.unshift(obj);}renderProps();}).catch(function(){});} function showDemo(){var p=null;proposals.forEach(function(x){if(x.id==="p1")p=x;});if(!p)return;openDetail(p);closeOverlay("detailOverlay");$("demoBody").innerHTML=$("detailBody").innerHTML;var note=document.createElement("p");note.className="small";note.style.cssText="margin-top:12px;";note.textContent="これはデモ画面です。実際の提案は、届いた順にこの画面の提案一覧に表示されます。";$("demoBody").appendChild(note);openOverlay("demoOverlay");} function showDemoIfFirstLogin(){try{var k="mm_first_login_"+myId;var t=localStorage.getItem(k);if(!t){t=String(Date.now());localStorage.setItem(k,t);}if(Date.now()-Number(t)<=48*60*60*1000){showDemo();}}catch(e){}} $("demoClose").addEventListener("click",function(){closeOverlay("demoOverlay");}); function renderProps(){
           var list = $("propList"); list.innerHTML = "";
           var remaining = 0;
           var visible = 0;
           // 今日の提案は先頭から上限まで。上限を超えた分は今日は出さず、明日の提案として控える
-          var todays = proposals.slice(0, dailyLimit());
-          var queued = proposals.slice(dailyLimit()).filter(function(p){ return !decisions[p.id] && !adjusting[p.id] && !connected[p.id]; });
+          var todays = proposals.filter(function(p){return !p.demo;}).slice(0, dailyLimit());
+          var queued = proposals.filter(function(p){return !p.demo;}).slice(dailyLimit()).filter(function(p){ return !decisions[p.id] && !adjusting[p.id] && !connected[p.id]; });
           todays.forEach(function(p){
             var d = decisions[p.id];
             // 提案はボタンを押すまでの表示：「興味あり」「見送る」のどちらかを選んだら、提案一覧からは消す
@@ -1304,7 +1304,7 @@
         }
 
         function decide(p, kind){
-          decisions[p.id] = kind;
+          decisions[p.id] = kind; if(p.recordId){try{fetch(API_BASE,{method:"POST",body:JSON.stringify({type:"answer",id:myId,pw:myPw,recordId:p.recordId,answer:kind==="interest"?"interest":"pass"})}).catch(function(){});}catch(e){}}
           closeOverlay("detailOverlay");
           if(kind==="pass"){
             renderProps();
