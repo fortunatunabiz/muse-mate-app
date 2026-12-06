@@ -286,7 +286,27 @@
       .consent-box{
         background:var(--soft); border-radius:14px; padding:14px 16px; font-size:13.5px; line-height:1.9; white-space:pre-wrap;
       }
-      .empty{
+      /* ---- ミューズ連動ガイダンス ---- */
+.guide-card{margin:14px 0 16px;border:2px solid var(--blue);border-radius:18px;background:#fff;box-shadow:0 4px 18px rgba(20,60,140,.12);overflow:hidden}
+.guide-card.done{border-color:#2e9e5b}
+.guide-head{padding:16px 18px 0;display:flex;gap:12px;align-items:flex-start}
+.guide-title{font-size:21px;font-weight:800;line-height:1.4;margin:0}
+.guide-lead{font-size:16px;line-height:1.8;color:var(--ink-2);margin:6px 18px 0}
+.guide-steps{list-style:none;margin:14px 12px 6px;padding:0;display:grid;gap:12px}
+.guide-step{display:flex;gap:14px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:14px}
+.guide-pic{flex:0 0 84px;width:84px;height:84px;border-radius:14px;background:#fff;border:2px solid var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.guide-num{font-size:26px;font-weight:800;color:var(--blue);line-height:1}
+.guide-ico{font-size:30px;line-height:1}
+.guide-step h3{font-size:19px;line-height:1.4;margin:0 0 4px}
+.guide-step p{font-size:16px;line-height:1.7;margin:0;color:var(--ink-2)}
+.guide-step .btn{margin-top:10px}
+.guide-actions{display:flex;gap:10px;flex-wrap:wrap;padding:6px 18px 18px;align-items:center}
+.guide-close{margin-left:auto;border:none;background:none;font-size:26px;line-height:1;padding:6px 10px;cursor:pointer;color:var(--ink-3)}
+.guide-done-body{display:flex;gap:12px;align-items:center;padding:18px}
+.guide-done-body .guide-ico{font-size:36px}
+.guide-done-body p{font-size:18px;font-weight:700;margin:0;line-height:1.5}
+.guide-again{display:block;margin:0 auto 10px;background:none;border:none;color:var(--blue);font-size:14px;text-decoration:underline;cursor:pointer}
+.empty{
         border:1.5px dashed var(--line); border-radius:var(--radius); padding:26px 18px; text-align:center;
         color:var(--ink-3); font-size:13.5px; line-height:1.8; margin:12px 0;
       }
@@ -506,6 +526,7 @@
           <section class="screen" id="scr-me">
             <h1>マイ情報</h1>
             <p class="lead">相手に表示されるのは、表示名と下記のカード内容だけです。本名とLINEのURLは表示されません。</p>
+  <div id="guideCard" class="guide-card" hidden></div>
 
             <div class="pcard" style="cursor:default;">
               <div class="cover male" id="meCover"><div class="avatar a2" id="meAvatar" style="background:var(--orange);">ゆ</div>
@@ -624,6 +645,7 @@
 7. アポイント（実際に会った／ミーティングした）が終わったら、私に感想を聞いて、答えた感想を次のURLを開いて運営へ送ってください（良い感想も悪い感想も、そのまま運営に届きます。開く前に、感想はURLエンコードしてください）：https://script.google.com/macros/s/AKfycbwbD_aBNz0eadNpHkVSTuHBnA44gNXNiFRlD5yMEAFTuNPR9jWLKB_wsIgX6ZMzVkcfXg/exec?type=feedback&id=（あなたの参加ID）&pw=（あなたの参加者PW）&text=（感想）</div>
             <button class="btn block" type="button" id="copyConsent" style="margin-top:12px; background:var(--orange);">依頼書をコピーして自分のミューズに貼り付ける</button>
             <button class="btn block ghost" type="button" id="logoutBtn" style="margin-top:22px;">ログアウト</button>
+  <button type="button" class="guide-again" id="guideShowAgainBtn">ミューズ連動の案内をもう一度見る</button>
           </section>
         </main>
 
@@ -765,7 +787,97 @@
           clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("show"); }, 2400);
         }
 
-        function showScreen(name){
+        function museLinkStatus(p){
+  var v = "";
+  try { v = pick(p, ["ステータス","status","承諾","consent","同意","agreement","連動","linked","状況"]); } catch(e) { v = ""; }
+  if(!v && p){
+    for(var k in p){
+      if(/ステータス|状況|承諾|連動|status|consent/i.test(k)){
+        var s = String(p[k] || "").trim();
+        if(s){ v = s; break; }
+      }
+    }
+  }
+  return String(v || "");
+}
+function guideUserId(){
+  return String((typeof myId !== "undefined" && myId) ? myId : "");
+}
+function isMuseLinked(p){
+  var v = museLinkStatus(p);
+  if(/連動|承諾済|連携済/.test(v)) return true;
+  try { return localStorage.getItem("mm_muse_linked_" + guideUserId()) === "1"; } catch(e) { return false; }
+}
+function guideDismissed(){
+  try { return localStorage.getItem("mm_guide_dismissed_" + guideUserId()) === "1"; } catch(e) { return false; }
+}
+function wireGuideCard(card){
+  if(!card || card.__guideWired) return;
+  card.__guideWired = true;
+  card.addEventListener("click", function(ev){
+    var t = ev.target;
+    while(t && t !== card){
+      var a = t.getAttribute ? t.getAttribute("data-guide-act") : null;
+      if(a){
+        if(a === "linked"){ confirmMuseLinked(); }
+        else if(a === "dismiss"){ dismissGuideCard(); }
+        else if(a === "copy"){ copyGuideConsent(); }
+        break;
+      }
+      t = t.parentNode;
+    }
+  });
+  var again = document.getElementById("guideShowAgainBtn");
+  if(again && !again.__guideWired){
+    again.__guideWired = true;
+    again.addEventListener("click", function(){ showGuideCardAgain(); });
+  }
+}
+function updateGuideCard(p, id){
+  var card = document.getElementById("guideCard");
+  if(!card) return;
+  wireGuideCard(card);
+  if(guideDismissed()){ card.hidden = true; card.innerHTML = ""; return; }
+  if(isMuseLinked(p)){
+    card.hidden = false;
+    card.className = "guide-card done";
+    card.innerHTML = '<div class="guide-done-body"><span class="guide-ico" aria-hidden="true">✅</span><p>連動が完了しています。<br>ミューズとつながっています。</p><button type="button" class="guide-close" data-guide-act="dismiss" aria-label="閉じる">×</button></div><div class="guide-actions"><button type="button" class="btn ghost" data-guide-act="dismiss">閉じる</button></div>';
+    return;
+  }
+  card.hidden = false;
+  card.className = "guide-card";
+  card.innerHTML = '<div class="guide-head"><div><h2 class="guide-title">ミューズと、まだつながっていません</h2><p class="guide-lead">あと3つだけ。ゆっくりで大丈夫です。</p></div></div>'
+    + '<ol class="guide-steps">'
+    + '<li class="guide-step"><div class="guide-pic"><span class="guide-num">1</span><span class="guide-ico" aria-hidden="true">📱</span></div><div><h3>ミューズを入れる</h3><p>スマホに「Muse from Meta」を入れます。</p><a class="btn" href="https://apps.apple.com/jp/app/muse-from-meta/id6760173601" target="_blank" rel="noopener">iPhone・iPadの方はこちら</a><br><a class="btn" href="https://play.google.com/store/apps/details?id=com.facebook.aura" target="_blank" rel="noopener">Androidの方はこちら</a><p>紹介コード「L5C12V」を入れると、10億トークンがもらえます。</p></div></li>'
+    + '<li class="guide-step"><div class="guide-pic"><span class="guide-num">2</span><span class="guide-ico" aria-hidden="true">📋</span></div><div><h3>依頼文をコピーする</h3><p>下の「依頼文」をコピーします。</p><button type="button" class="btn" data-guide-act="copy">依頼文をコピーする</button></div></li>'
+    + '<li class="guide-step"><div class="guide-pic"><span class="guide-num">3</span><span class="guide-ico" aria-hidden="true">💬</span></div><div><h3>ミューズに送る</h3><p>ミューズを開きます。貼って、送ります。</p></div></li>'
+    + '</ol>'
+    + '<div class="guide-actions"><button type="button" class="btn primary" data-guide-act="linked">送りました</button><p class="guide-lead">送ったら、上のボタンを押してください。</p></div>';
+}
+
+function copyGuideConsent(){
+  var b = document.getElementById("copyConsent");
+  if(b){ b.click(); return; }
+  var t = document.getElementById("consentText");
+  if(t && t.textContent){ try { navigator.clipboard.writeText(t.textContent); } catch(e) {} }
+}
+function confirmMuseLinked(){
+  try { localStorage.setItem("mm_muse_linked_" + guideUserId(), "1"); } catch(e) {}
+  updateGuideCard(myProfile || {}, myId || "");
+}
+function dismissGuideCard(){
+  try { localStorage.setItem("mm_guide_dismissed_" + guideUserId(), "1"); } catch(e) {}
+  var card = document.getElementById("guideCard");
+  if(card){ card.hidden = true; card.innerHTML = ""; }
+}
+function showGuideCardAgain(){
+  try { localStorage.removeItem("mm_guide_dismissed_" + guideUserId()); } catch(e) {}
+  updateGuideCard(myProfile || {}, myId || "");
+  var card = document.getElementById("guideCard");
+  if(card){ card.scrollIntoView(); }
+}
+
+function showScreen(name){
           ["login","home","props","adjust","links","me"].forEach(function(s){
             $("scr-"+s).classList.toggle("active", s===name);
           });
@@ -950,6 +1062,7 @@
             var now = new Date();
             pu.textContent = "登録情報の最終読み込み：" + now.getHours() + ":" + String(now.getMinutes()).padStart(2, "0");
             pu.classList.remove("hidden");
+  updateGuideCard(p, id);
           }
         }
 
