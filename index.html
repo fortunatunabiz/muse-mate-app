@@ -154,6 +154,14 @@
       .status-box .lbl{ font-size:12px; color:var(--ink-2); font-weight:700; margin-top:2px; }
       .status-box .sub{ font-size:11px; color:var(--ink-3); margin-top:2px; line-height:1.5; }
       button.status-box:active{ transform:scale(.98); }
+      .stats-card h3{ font-size:17px; line-height:1.4; margin:0 0 4px; }
+      .stats-bars{ display:flex; gap:8px; height:150px; margin-top:10px; }
+      .stats-bar{ flex:1; display:flex; flex-direction:column; align-items:center; min-width:0; }
+      .stats-bar .num{ font-size:12px; font-weight:700; line-height:1.2; margin-bottom:4px; }
+      .stats-bar .track{ flex:1; width:100%; display:flex; align-items:flex-end; justify-content:center; min-height:0; }
+      .stats-bar .bar{ width:100%; max-width:36px; background:var(--blue); border-radius:6px 6px 0 0; }
+      .stats-bar .day{ font-size:11px; color:var(--ink-2); margin-top:6px; line-height:1.2; }
+      .stats-total{ margin:10px 0 0; font-size:13px; color:var(--ink-2); }
 
       .chip{
         display:inline-flex; align-items:center; gap:5px; background:var(--chip); color:var(--ink-2);
@@ -449,6 +457,13 @@
                 <div class="lbl">つながり</div>
                 <div class="sub">実際に会えた・つながった相手。会ったあとは、ここから外すこともできます</div>
               </button>
+            
+            </div>
+            <div class="card stats-card" id="statsCard" hidden>
+              <h3>この7日間の新しい仲間</h3>
+              <div class="stats-bars" id="statsBars">
+                <p class="stats-total" id="statsTotal"></p>
+              </div>
             </div>
             <div class="card">
               <div class="rowline"><span class="k">ミューズ連携</span><span class="chip ok">● 承諾済み</span></div>
@@ -886,6 +901,7 @@ function showScreen(name){
           if(name==="adjust" && unreadAdjust>0){ unreadAdjust = 0; updateAdjustBadge(); }
           // マイ情報を開くたびに、参加者マスターから最新の登録内容を読み直す
           if(name==="me" && typeof refreshProfile === "function"){ refreshProfile(false); }
+  if(name==="home"&&typeof loadStats==="function"){loadStats();}
           // つながり画面を開いたら未読マークを消す
           if(name==="links" && unreadLinks>0){ unreadLinks = 0; updateLinkBadge(); }
           document.querySelectorAll("nav.tabbar button").forEach(function(b){
@@ -897,6 +913,23 @@ function showScreen(name){
         /* ---------- login（参加者マスターと照合） ---------- */
         var API_BASE = "https://script.google.com/macros/s/AKfycbwbD_aBNz0eadNpHkVSTuHBnA44gNXNiFRlD5yMEAFTuNPR9jWLKB_wsIgX6ZMzVkcfXg/exec";
         var myProfile = null; // ログインで返ってきた自分のプロフィール
+        function loadStats(){
+          fetch(API_BASE+"?type=stats").then(function(r){return r.json();}).then(function(d){
+            if(!d||!d.ok||!Array.isArray(d.days))return;
+            var card=document.getElementById("statsCard");
+            var bars=document.getElementById("statsBars");
+            var total=document.getElementById("statsTotal");
+            if(!card||!bars||!total)return;
+            var max=0,i,day;
+            for(i=0;i<d.days.length;i++){if(d.days[i].count>max)max=d.days[i].count;}}
+                                                                                 if(max<1)max=1;
+          var html="";
+          for(i=0;i<d.days.length;i++){day=d.days[i];var h=Math.round(day.count/max*100);if(h<3&&day.count>0)h=3;html+='<div class=stats-bar><span class=num>'+day.count+'</span><div class=track><div class=bar style=height:'+h+'%></div></div><span class=day>'+day.label+'</span></div>';}
+          bars.innerHTML=html;
+          total.textContent="\u53c2\u52a0\u8005\u306f\u5408\u8a88"+d.total+"\u540d\u3067\u3059";
+          card.hidden=false;
+        }).catch(function(){});
+      }
         var myId = "";        // ログインした参加ID
 
         function esc(s){
@@ -1801,6 +1834,7 @@ wrap.appendChild(wdiv);
         renderProps();
         renderAdjust();
         renderLinks();
+        loadStats();
       })();
     </script>
   </body>
