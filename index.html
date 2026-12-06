@@ -900,7 +900,7 @@ function showScreen(name){
           if(name==="adjust" && unreadAdjust>0){ unreadAdjust = 0; updateAdjustBadge(); }
           // マイ情報を開くたびに、参加者マスターから最新の登録内容を読み直す
           if(name==="me" && typeof refreshProfile === "function"){ refreshProfile(false); }
-  if(name==="home"&&typeof loadStats==="function"){loadStats();}
+    if(name==="home"&&typeof loadStats==="function"){loadStats();}
           // つながり画面を開いたら未読マークを消す
           if(name==="links" && unreadLinks>0){ unreadLinks = 0; updateLinkBadge(); }
           document.querySelectorAll("nav.tabbar button").forEach(function(b){
@@ -921,7 +921,7 @@ function showScreen(name){
             if(!card||!bars||!total)return;
             var max=0,i,day;
             for(i=0;i<d.days.length;i++){if(d.days[i].count>max)max=d.days[i].count;}
-                                                                                 if(max<1)max=1;
+    if(max<1)max=1;
           var html="";
           for(i=0;i<d.days.length;i++){day=d.days[i];var h=Math.round(day.count/max*100);if(h<3&&day.count>0)h=3;html+='<div class=stats-bar><span class=num>'+day.count+'</span><div class=track><div class=bar style=height:'+h+'%></div></div><span class=day>'+day.label+'</span></div>';}
           bars.innerHTML=html;
