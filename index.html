@@ -498,7 +498,7 @@
           <!-- ======== 調整 ======== -->
           <section class="screen" id="scr-adjust">
             <h1>調整</h1>
-            <p class="lead">双方が「興味あり」になって成立した相手は、まずここに入ります。連絡先はここでのみ開きます。日程調整やLINEでの接続を進め、実際に会えたら「つながり」へ移動してください。移動した時点で、その人に「＋1」が付き、カードに「＋N」（つながれた回数）として表示されます。約束の時間に相手が来なかった場合は、各カードの「バックレされた」ボタンから報告できます。報告すると、その相手は「調整」から外れ、その人のカードに「−1」の減点が表示され続けます（ミューズメイトは減点方式を基本に運営し、カードには「＋N」と「−N」の両方を示します）。新しい成立があると、下の「調整」タブに未読マークが付きます（この画面を開くと消えます）。</p>
+            <p class="lead">双方が「興味あり」になって成立した相手は、まずここに入ります。連絡先はここでのみ開きます。日程調整やLINEでの接続を進め、実際に会えたら「つながり」へ移動してください。移動した時点で、その人に「＋1」が付き、カードに「＋N」（つながれた回数）として表示されます。約束の時間に相手が来なかった場合は、各カードの「バックレされた」ボタンから報告できます。報告すると、その相手は「調整」から外れ、その人のカードに「−1」の減点が表示され続けます（ミューズメイトは減点方式を基本に運営し、カードには「＋N」と「−N」の両方を示します）。新しい成立があると、下の「調整」タブに未読マークが付きます（この画面を開くと消えます）。「興味あり」を送った相手の返信をお待ちの方は、ここに「待機中」と表示されます。</p>
             <div id="adjustList">
               <div class="empty" id="adjustEmpty">まだ調整中の相手はいません。<br />提案カードで双方が「興味あり」になると、ここに入ります。</div>
             </div>
@@ -771,6 +771,7 @@
         proposals.forEach(function(p){ if(p.connect==="jinmyaku"){ p.connect="line"; } });
         var decisions = {}; // id -> 'interest' | 'pass'
         var adjusting = {}; // id -> true（成立して「調整」にいる相手）
+var waitingList = []; // 待機中の相手（自分が「興味あり」、相手の返信待ち）
         var connected = {}; // id -> true（会えて「つながり」に移した相手）
         var penalties = { p2:1 }; // id -> 減点数（バックレされた報告1回につき −1）※テスト表示：けんじさんに −1
         var plusCounts = { p1:1 }; // id -> つながれた回数（つながることができたら ＋1）※テスト表示：あかりさんに ＋1
@@ -1264,7 +1265,27 @@ function showScreen(name){
         function limitWithCasual(){ return Math.min(2 + REFERRAL_COUNT, 5); }
         function limitSeriousOnly(){ return Math.min(1 + Math.floor(REFERRAL_COUNT / 5), 5); }
         function dailyLimit(){ return includesCasual(MY_TYPES) ? limitWithCasual() : limitSeriousOnly(); }
-        function loadRealProposals(){if(!myId||!myPw)return;fetch(API_BASE+"?type=check&id="+encodeURIComponent(myId)+"&pw="+encodeURIComponent(myPw)).then(function(r){return r.json();}).then(function(d){var arr=(d&&d.proposals)||[];var i;for(i=arr.length-1;i>=0;i--){var rec=arr[i];var pf=rec.profile||{};var g=pf.gender==="女性"?"female":(pf.gender==="男性"?"male":"gender");var area=(pf.prefecture||"")+(pf.city?"・"+pf.city:"");var ageText=(typeof pf.age==="number")?pf.age+"歳":(pf.age||"");var types=[];if(Array.isArray(pf.types)){types=pf.types;}else if(pf.types){types=String(pf.types).split(/[・、,]/).map(function(s){return s.trim();}).filter(function(s){return s;});}var memo=String(rec.memo||"").replace(/現在は試験的に運営しているため[^。]*。?/g,"").trim();var reasons=[];if(memo){var idx=memo.indexOf("理由：");reasons=[idx>=0?memo.slice(idx+3).trim():memo];}var sns=pf.sns||{};function sn(v){if(typeof v==="number")return v;if(v&&typeof v==="object"){if(typeof v.followTotal==="number")return v.followTotal;if(typeof v.follow==="number")return v.follow;if(typeof v.followers==="number")return v.followers;}return 0;}var counts={};[["Instagram",["Instagram","instagram"]],["Threads",["Threads","threads"]],["X",["X","x","Twitter","twitter"]],["Facebook",["Facebook","facebook"]],["公式LINE",["公式LINE","LINE","line"]]].forEach(function(pr){var n=0;pr[1].forEach(function(k){if(sns[k]!=null)n=sn(sns[k]);});counts[pr[0]]=n;counts[pr[1][1]]=n;});var obj={id:"r"+rec.recordId,recordId:rec.recordId,date:rec.date||"",name:pf.name||"",initial:(pf.name||"").slice(0,1),gender:g,genderLabel:pf.gender||"",age:pf.age,area:area,title:pf.title||"",meta:ageText?(ageText+"・"+area):area,types:types,intro:pf.intro||"",want:pf.want||"",career:pf.career||"",tags:[],reasons:reasons,connect:"line",avatar:g==="female"?"a1":(g==="male"?"a2":"a3"),cover:g,img:pf.imageUrl||"",snsCounts:counts,sns:["Instagram","Threads","X","Facebook","公式LINE"].filter(function(k){return counts[k]>0;}),meetingTool:"",alreadyInterested:false};var exists=false;proposals.forEach(function(p){if(p.id===obj.id)exists=true;});if(!exists)proposals.unshift(obj);}renderProps();}).catch(function(){});} function showDemo(){var p=null;proposals.forEach(function(x){if(x.id==="p1")p=x;});if(!p)return;openDetail(p);closeOverlay("detailOverlay");$("demoBody").innerHTML=$("detailBody").innerHTML;var note=document.createElement("p");note.className="small";note.style.cssText="margin-top:12px;";note.textContent="これはデモ画面です。実際の提案は、届いた順にこの画面の提案一覧に表示されます。";$("demoBody").appendChild(note);openOverlay("demoOverlay");} function showDemoIfFirstLogin(){try{if(localStorage.getItem("mm_demo_dismissed_"+myId))return;var k="mm_first_login_"+myId;var t=localStorage.getItem(k);if(!t){t=String(Date.now());localStorage.setItem(k,t);}if(Date.now()-Number(t)<=48*60*60*1000){showDemo();}}catch(e){}} function closeDemo(){try{localStorage.setItem("mm_demo_dismissed_"+myId,"1");}catch(e){}closeOverlay("demoOverlay");} $("demoClose").addEventListener("click",closeDemo); $("demoCloseX").addEventListener("click",closeDemo); $("demoBack").addEventListener("click",closeDemo); function renderProps(){
+        function checkRecToProposal(rec){
+var pf=rec.profile||{};
+var g=pf.gender==="女性"?"female":(pf.gender==="男性"?"male":"gender");
+var area=(pf.prefecture||"")+(pf.city?"・"+pf.city:"");
+var ageText=(typeof pf.age==="number")?pf.age+"歳":(pf.age||"");
+var types=[];
+if(Array.isArray(pf.types)){types=pf.types;}
+else if(pf.types){types=String(pf.types).split(/[、,]/).map(function(s){return s.trim();}).filter(function(s){return s;});}
+var memo=String(rec.memo||"").replace(/現在は試験的に運営しているため[。\s]*?/g,"").trim();
+var reasons=[];
+if(memo){var idx=memo.indexOf("理由：");reasons=[idx>=0?memo.slice(idx+3).trim():memo];}
+var sns=pf.sns||{};
+function sn(v){if(typeof v==="number")return v;if(v&&typeof v==="object"){if(typeof v.followTotal==="number")return v.followTotal;if(typeof v.follow==="number")return v.follow;if(typeof v.followers==="number")return v.followers;}return 0;}
+var counts={};
+[["Instagram",["Instagram","instagram"]],["Threads",["Threads","threads"]],["X",["X","x","Twitter","twitter"]],["Facebook",["Facebook","facebook"]],["公式LINE",["公式LINE","LINE","line"]]].forEach(function(pr){var n=0;pr[1].forEach(function(k){if(sns[k]!=null)n=sn(sns[k]);});counts[pr[0]]=n;counts[pr[1][1]]=n;});
+return {id:"r"+rec.recordId,recordId:rec.recordId,date:rec.date||"",name:pf.name||"",initial:(pf.name||"").slice(0,1),gender:g,genderLabel:pf.gender||"",age:pf.age,area:area,title:pf.title||"",meta:ageText?(ageText+"・"+area):area,types:types,intro:pf.intro||"",want:pf.want||"",career:pf.career||"",tags:[],reasons:reasons,connect:"line",avatar:g==="female"?"a1":(g==="male"?"a2":"a3"),cover:g,img:pf.imageUrl||"",snsCounts:counts,sns:["Instagram","Threads","X","Facebook","公式LINE"].filter(function(k){return counts[k]>0;}),meetingTool:"",alreadyInterested:false};
+}
+function loadRealProposals(){if(!myId||!myPw)return;fetch(API_BASE+"?type=check&id="+encodeURIComponent(myId)+"&pw="+encodeURIComponent(myPw)).then(function(r){return r.json();}).then(function(d){var arr=(d&&d.proposals)||[];var i;for(i=arr.length-1;i>=0;i--){var rec=arr[i];var pf=rec.profile||{};var g=pf.gender==="女性"?"female":(pf.gender==="男性"?"male":"gender");var area=(pf.prefecture||"")+(pf.city?"・"+pf.city:"");var ageText=(typeof pf.age==="number")?pf.age+"歳":(pf.age||"");var types=[];if(Array.isArray(pf.types)){types=pf.types;}else if(pf.types){types=String(pf.types).split(/[・、,]/).map(function(s){return s.trim();}).filter(function(s){return s;});}var memo=String(rec.memo||"").replace(/現在は試験的に運営しているため[^。]*。?/g,"").trim();var reasons=[];if(memo){var idx=memo.indexOf("理由：");reasons=[idx>=0?memo.slice(idx+3).trim():memo];}var sns=pf.sns||{};function sn(v){if(typeof v==="number")return v;if(v&&typeof v==="object"){if(typeof v.followTotal==="number")return v.followTotal;if(typeof v.follow==="number")return v.follow;if(typeof v.followers==="number")return v.followers;}return 0;}var counts={};[["Instagram",["Instagram","instagram"]],["Threads",["Threads","threads"]],["X",["X","x","Twitter","twitter"]],["Facebook",["Facebook","facebook"]],["公式LINE",["公式LINE","LINE","line"]]].forEach(function(pr){var n=0;pr[1].forEach(function(k){if(sns[k]!=null)n=sn(sns[k]);});counts[pr[0]]=n;counts[pr[1][1]]=n;});var obj={id:"r"+rec.recordId,recordId:rec.recordId,date:rec.date||"",name:pf.name||"",initial:(pf.name||"").slice(0,1),gender:g,genderLabel:pf.gender||"",age:pf.age,area:area,title:pf.title||"",meta:ageText?(ageText+"・"+area):area,types:types,intro:pf.intro||"",want:pf.want||"",career:pf.career||"",tags:[],reasons:reasons,connect:"line",avatar:g==="female"?"a1":(g==="male"?"a2":"a3"),cover:g,img:pf.imageUrl||"",snsCounts:counts,sns:["Instagram","Threads","X","Facebook","公式LINE"].filter(function(k){return counts[k]>0;}),meetingTool:"",alreadyInterested:false};var exists=false;proposals.forEach(function(p){if(p.id===obj.id)exists=true;});if(!exists)proposals.unshift(obj);}
+var warr=(d&&d.waiting)||[];var wi;for(wi=0;wi<warr.length;wi++){var wobj=checkRecToProposal(warr[wi]);var wex=false;waitingList.forEach(function(p){if(p.id===wobj.id)wex=true;});if(!wex)waitingList.push(wobj);}
+var marr=(d&&d.matches)||[];var mi;for(mi=0;mi<marr.length;mi++){var mobj=checkRecToProposal(marr[mi]);mobj.alreadyInterested=true;var mex=false;proposals.forEach(function(p){if(p.id===mobj.id)mex=true;});if(!mex)proposals.unshift(mobj);adjusting[mobj.id]=true;}
+renderAdjust();renderProps();}).catch(function(){});} function showDemo(){var p=null;proposals.forEach(function(x){if(x.id==="p1")p=x;});if(!p)return;openDetail(p);closeOverlay("detailOverlay");$("demoBody").innerHTML=$("detailBody").innerHTML;var note=document.createElement("p");note.className="small";note.style.cssText="margin-top:12px;";note.textContent="これはデモ画面です。実際の提案は、届いた順にこの画面の提案一覧に表示されます。";$("demoBody").appendChild(note);openOverlay("demoOverlay");} function showDemoIfFirstLogin(){try{if(localStorage.getItem("mm_demo_dismissed_"+myId))return;var k="mm_first_login_"+myId;var t=localStorage.getItem(k);if(!t){t=String(Date.now());localStorage.setItem(k,t);}if(Date.now()-Number(t)<=48*60*60*1000){showDemo();}}catch(e){}} function closeDemo(){try{localStorage.setItem("mm_demo_dismissed_"+myId,"1");}catch(e){}closeOverlay("demoOverlay");} $("demoClose").addEventListener("click",closeDemo); $("demoCloseX").addEventListener("click",closeDemo); $("demoBack").addEventListener("click",closeDemo); function renderProps(){
           var list = $("propList"); list.innerHTML = "";
           var remaining = 0;
           var visible = 0;
@@ -1273,6 +1294,7 @@ function showScreen(name){
           var queued = proposals.filter(function(p){return !p.demo;}).slice(dailyLimit()).filter(function(p){ return !decisions[p.id] && !adjusting[p.id] && !connected[p.id]; });
           todays.forEach(function(p){
             var d = decisions[p.id];
+if(adjusting[p.id]||connected[p.id]) return;
             // 提案はボタンを押すまでの表示：「興味あり」「見送る」のどちらかを選んだら、提案一覧からは消す
             if(d) return;
             remaining++;
@@ -1488,7 +1510,13 @@ function showScreen(name){
           var wrap = $("adjustList");
           wrap.querySelectorAll(".adjust-card").forEach(function(n){ n.remove(); });
           var ids = Object.keys(adjusting);
-          $("adjustEmpty").style.display = ids.length ? "none" : "";
+          $("adjustEmpty").style.display = (ids.length || waitingList.length) ? "none" : "";
+waitingList.forEach(function(wp){
+var wdiv = document.createElement("div");
+wdiv.className = "card adjust-card";
+wdiv.innerHTML = personHead(wp) + '<p style="margin-top:14px; text-align:center;"><span class="chip">待機中</span></p>';
+wrap.appendChild(wdiv);
+});
           ids.forEach(function(id){
             var p = proposals.filter(function(x){ return x.id===id; })[0];
             var div = document.createElement("div");
