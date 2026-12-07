@@ -1,0 +1,33 @@
+{
+  "background_color": "#F7F8FA",
+  "description": "Muse同士が個人情報を段階的に開示しながら事前にすり合わせ、両方が承認したら連絡先を交換できるマッチングサービス。",
+  "dir": "ltr",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icon-512-maskable.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "ja",
+  "name": "MUSE MATE",
+  "orientation": "portrait",
+  "scope": "/muse-mate-app/",
+  "short_name": "MUSE MATE",
+  "start_url": "/muse-mate-app/",
+  "theme_color": "#2F7DE1"
+}
