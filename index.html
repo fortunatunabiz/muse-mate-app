@@ -1485,7 +1485,7 @@ if(adjusting[p.id]||connected[p.id]) return;
             renderProps();
             toast("「興味あり」を送りました。相手の回答をお待ちください。");
             // 表示イメージ：相手があとから「興味あり」を押す場面を再現します
-            setTimeout(function(){
+            if(!p.recordId) setTimeout(function(){
               if(!$("tabbar").classList.contains("show")) return;
               if(decisions[p.id]!=="interest" || adjusting[p.id] || connected[p.id]) return;
               p.alreadyInterested = true;
