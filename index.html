@@ -472,7 +472,7 @@
               <div class="rowline"><span class="k">定期確認</span><span class="v">あなたのミューズが<br />新しい提案を確認中</span></div>
               <div class="rowline"><span class="k">カレンダー連携</span><span class="v">空き状況のみ共有<br />設定はミューズが手引き</span></div>
               <div class="rowline"><span class="k">アポイント確定連絡</span><span class="v">日時・ツールが決まり次第<br />双方のミューズが連絡</span></div>
-              <div class="rowline"><span class="k">日程アラート</span><span class="v">前日の 21:00</span></div>
+
             </div>
 
             <div class="card">
@@ -580,14 +580,7 @@
             <h2 class="y"><span class="bar"></span>設定</h2>
             <div class="card" style="margin-top:4px;">
               <div class="rowline"><span class="k">カレンダー連携</span><span class="chip ok">● 設定済み</span></div>
-              <div class="rowline">
-                <span class="k">日程アラート</span>
-                <span class="v">前日の
-                  <select id="alertTime" aria-label="アラート時刻">
-                    <option>20:00</option><option selected>21:00</option><option>21:30</option><option>22:00</option>
-                  </select>
-                </span>
-              </div>
+
               <div class="rowline">
                 <span class="k">性別</span>
                 <span class="v">
@@ -610,9 +603,9 @@
             </div>
             <p class="small" style="margin-top:2px;">カレンダーの設定がまだの方は、自分のミューズが会話の中で手引きします。Googleカレンダーへの接続を案内し、共有されるのは「空き／予定あり」の枠だけです。予定の中身やタイミングは相手に見えません。この空き状況は、今後のミーティング形式での日程調整に使います。</p>
             <p class="small" style="margin-top:6px;">ミーティングツールは、当面の運用では使いません。当面は、人脈同士も含めて全てLINEボタンでつながります。今後ミーティング形式に戻したときに、この設定を使います（「おまかせ／Google Meet／Zoom」から選べます。男女で希望が異なる場合は、女性の希望を優先します）。</p>
-            <p class="small" style="margin-top:6px;"><b style="color:var(--ink);">つながり方：</b>当面は、目的にかかわらず全てLINEボタンでつながります。「調整」のカードのボタンから相手とつながり、つながったら「つながり」へ移してください。今後ミーティング形式に戻したときは、日時とツールが決まった時点で、①双方のGoogleカレンダーへ予定が登録され、②参加リンクが発行され、③双方それぞれのミューズが持ち主へ「アポイントが確定しました」と日時・相手・ツール・参加リンクを連絡します（前日のアラートは初期設定21:00です）。</p>
+            <p class="small" style="margin-top:6px;"><b style="color:var(--ink);">つながり方：</b>当面は、目的にかかわらず全てLINEボタンでつながります。「調整」のカードのボタンから相手とつながり、つながったら「つながり」へ移してください。今後ミーティング形式に戻したときは、日時とツールが決まった時点で、①双方のGoogleカレンダーへ予定が登録され、②参加リンクが発行され、③双方それぞれのミューズが持ち主へ「アポイントが確定しました」と日時・相手・ツール・参加リンクを連絡します。</p>
             <div class="chat" aria-label="確定連絡のイメージ">
-              <div class="bubble muse"><span class="who">あなたのミューズ ― 確定連絡のイメージ（今後のミーティング形式）</span>アポイントが確定しました。<br />相手：あかり さん<br />日時：候補日時から決まった日時<br />ツール：Zoom（参加リンクは確定時に発行）<br />双方のカレンダーに登録済みです。前日の21:00にもお知らせします。</div>
+              <div class="bubble muse"><span class="who">あなたのミューズ ― 確定連絡のイメージ（今後のミーティング形式）</span>アポイントが確定しました。<br />相手：あかり さん<br />日時：候補日時から決まった日時<br />ツール：Zoom（参加リンクは確定時に発行）<br />双方のカレンダーに登録済みです。</div>
             </div>
 
             <h2><span class="bar"></span>1日の提案上限と紹介人数</h2>
@@ -1513,8 +1506,8 @@ if(p.recordId){try{fetch(API_BASE+"?type=outcome&id="+encodeURIComponent(myId)+"
         function openMatch(p){
           var action = p.connect==="jinmyaku"
             ? '<button class="btn block" type="button" id="mAction" style="background:var(--orange);">「調整」で日程調整を始める</button>' +
-              '<p class="small" style="text-align:center; margin-top:10px;">'+p.name+' さんは「調整」に移動しました。「調整」では、ツールは双方の希望から <b>'+(p.meetingTool||"おまかせ")+'</b> で調整します（男女で異なる場合は女性の希望を優先）。双方のGoogleカレンダーから候補日を出し合い、日時とツールが決まった時点で確定となり、決まった予定は両方のカレンダーに入り、確定時に '+(p.meetingTool==="Zoom" ? "Zoom" : p.meetingTool==="Google Meet" ? "Google Meet" : "決まったツール")+' のリンクも発行されます。その直後、双方それぞれのミューズが持ち主へ「アポイントが確定しました」と日時・ツール・参加リンクを連絡します。前日のアラート時刻はマイ情報で変更できます。実際に会えたら「つながり」へ移動します。</p>' +
-              '<div class="chat" style="margin-top:12px;"><div class="bubble muse" style="max-width:100%;"><span class="who">双方のミューズ ― 確定連絡のイメージ</span>アポイントが確定しました。日時とツール、参加リンクをお伝えします。双方のカレンダーに登録済みで、前日にもアラートが届きます。</div></div>'
+              '<p class="small" style="text-align:center; margin-top:10px;">'+p.name+' さんは「調整」に移動しました。「調整」では、ツールは双方の希望から <b>'+(p.meetingTool||"おまかせ")+'</b> で調整します（男女で異なる場合は女性の希望を優先）。双方のGoogleカレンダーから候補日を出し合い、日時とツールが決まった時点で確定となり、決まった予定は両方のカレンダーに入り、確定時に '+(p.meetingTool==="Zoom" ? "Zoom" : p.meetingTool==="Google Meet" ? "Google Meet" : "決まったツール")+' のリンクも発行されます。その直後、双方それぞれのミューズが持ち主へ「アポイントが確定しました」と日時・ツール・参加リンクを連絡します。実際に会えたら「つながり」へ移動します。</p>' +
+              '<div class="chat" style="margin-top:12px;"><div class="bubble muse" style="max-width:100%;"><span class="who">双方のミューズ ― 確定連絡のイメージ</span>アポイントが確定しました。日時とツール、参加リンクをお伝えします。双方のカレンダーに登録済みです。</div></div>'
             : '<button class="btn block line" type="button" id="mAction"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 4.3 3.6 7.9 8.5 8.6.4.1.8.4.9.8l.4 1.6c.1.5.7.7 1 .3 1-1 2.1-2.3 2.1-2.3 4-1 7.1-4.2 7.1-8C22 6.9 17.5 3 12 3Z"/></svg>「調整」からLINEでつながる</button>' +
               '<p class="small" style="text-align:center; margin-top:10px;">'+p.name+' さんは「調整」に移動しました。LINEのURL自体は画面に表示されません。「調整」のボタンから開きます。つながったら「つながり」へ移動します。</p>';
           $("matchBody").innerHTML =
@@ -1729,10 +1722,7 @@ wrap.appendChild(div);
           }
         });
 
-        /* ---------- alert time ---------- */
-        $("alertTime").addEventListener("change", function(){
-          toast("アラート時刻を前日 " + this.value + " に設定したイメージです");
-        });
+
 
         /* ---------- 性別（自分のカード上部の色も連動） ---------- */
         $("myGender").addEventListener("change", function(){
