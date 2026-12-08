@@ -596,6 +596,8 @@
               </div>
               <div class="rowline"><span class="k">アポイント確定連絡</span><span class="v">当面はなし<br />（今後のミーティング形式で使用）</span></div>
               <div class="rowline"><span class="k">ログインID</span><span class="v" id="meLoginId">10001</span></div>
+<div class="rowline"><span class="k">プロフィール</span><span class="v"><button class="btn ghost" type="button" id="profileEditBtn">プロフィールを変更する</button></span></div>
+<div class="rowline"><span class="k">パスワード</span><span class="v"><button class="btn ghost" type="button" id="pwChangeBtn">パスワードを変更する</button></span></div>
             </div>
             <p class="small" style="margin-top:2px;">カレンダーの設定がまだの方は、自分のミューズが会話の中で手引きします。Googleカレンダーへの接続を案内し、共有されるのは「空き／予定あり」の枠だけです。予定の中身やタイミングは相手に見えません。この空き状況は、今後のミーティング形式での日程調整に使います。</p>
             <p class="small" style="margin-top:6px;">ミーティングツールは、当面の運用では使いません。当面は、人脈同士も含めて全てLINEボタンでつながります。今後ミーティング形式に戻したときに、この設定を使います（「おまかせ／Google Meet／Zoom」から選べます。男女で希望が異なる場合は、女性の希望を優先します）。</p>
@@ -659,7 +661,21 @@
           </section>
         </main>
 
-        <!-- proposal detail overlay -->
+        <div class="overlay" id="profileEditOverlay" role="dialog" aria-modal="true">
+<div class="topbar"><button class="backbtn" type="button" id="profileEditBack" aria-label="戻る"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b style="font-size:15px;">プロフィールを変更する</b></div>
+<div class="scroll"><p class="small">変更したい項目だけ直して、「変更を送る」を押してください。運営が内容を確認して参加者マスターへ反映します。反映には少し時間がかかります。</p><div id="profileEditFields"></div><p class="small" id="profileEditStatus" style="margin-top:10px;"></p></div>
+<div class="foot"><button class="btn primary block" type="button" id="profileEditSave">変更を送る</button></div>
+</div>
+<div class="overlay" id="pwChangeOverlay" role="dialog" aria-modal="true">
+<div class="topbar"><button class="backbtn" type="button" id="pwChangeBack" aria-label="戻る"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b style="font-size:15px;">パスワードを変更する</b></div>
+<div class="scroll">
+<label style="display:block;font-size:13px;font-weight:700;margin:12px 0 6px;">現在のパスワード</label><input type="password" id="pwCurrent" autocomplete="current-password">
+<label style="display:block;font-size:13px;font-weight:700;margin:12px 0 6px;">新しいパスワード（8文字以上）</label><input type="password" id="pwNew" autocomplete="new-password">
+<label style="display:block;font-size:13px;font-weight:700;margin:12px 0 6px;">新しいパスワード（確認）</label><input type="password" id="pwNew2" autocomplete="new-password">
+<p class="small" id="pwChangeStatus" style="margin-top:10px;"></p></div>
+<div class="foot"><button class="btn primary block" type="button" id="pwChangeSave">パスワードを変更する</button></div>
+</div>
+<!-- proposal detail overlay -->
         <div class="overlay" id="detailOverlay" role="dialog" aria-modal="true">
           <div class="colorbar" aria-hidden="true"><span class="c1"></span><span class="c2"></span><span class="c3"></span><span class="c4"></span><span class="c5"></span></div>
           <div class="topbar">
@@ -988,6 +1004,84 @@ function toggleSnsOpt(){
     })
     .catch(function(){ toast("保存できませんでした"); });
 }
+// ===== プロフィール変更・パスワード変更（マイ情報） =====
+var PROFILE_EDIT_FIELDS=[
+ {key:"表示名",label:"表示名"},
+ {key:"肩書き・職業",label:"肩書き・職業"},
+ {key:"自己PR",label:"自己紹介",multi:1},
+ {key:"知り合いたい人",label:"知り合いたい人",multi:1},
+ {key:"知り合いたくない人",label:"知り合いたくない人",multi:1},
+ {key:"興味・関心タグ",label:"興味・関心タグ"},
+ {key:"都道府県",label:"都道府県"},
+ {key:"市区町村",label:"市区町村"},
+ {key:"MBTI",label:"MBTI"},
+ {key:"動物占い",label:"動物占い"},
+ {key:"業種",label:"業種"},
+ {key:"職種",label:"職種"},
+ {key:"その他の経歴",label:"その他の経歴",multi:1}
+];
+function openProfileEdit(){
+  var wrap=$("profileEditFields"); if(!wrap) return;
+  var html="";
+  PROFILE_EDIT_FIELDS.forEach(function(f,i){
+    var v=String(pick(myProfile,[f.key])||"");
+    html+='<label style="display:block;font-size:13px;font-weight:700;margin:12px 0 6px;">'+esc(f.label)+'</label>';
+    if(f.multi){ html+='<textarea id="pef'+i+'" rows="3">'+esc(v)+'</textarea>'; }
+    else{ html+='<input type="text" id="pef'+i+'" value="'+esc(v)+'">'; }
+  });
+  wrap.innerHTML=html;
+  $("profileEditStatus").textContent="";
+  openOverlay("profileEditOverlay");
+}
+function saveProfileEdit(){
+  var changes=[];
+  PROFILE_EDIT_FIELDS.forEach(function(f,i){
+    var el=$("pef"+i); if(!el) return;
+    var nv=el.value.trim();
+    var ov=String(pick(myProfile,[f.key])||"").trim();
+    if(nv!==ov) changes.push({field:f.key,text:nv});
+  });
+  if(!changes.length){ $("profileEditStatus").textContent="変更された項目はありません。"; return; }
+  var st=$("profileEditStatus"); st.textContent="送信しています…（"+changes.length+"件）";
+  var chain=Promise.resolve();
+  changes.forEach(function(ch){
+    chain=chain.then(function(){
+      var url=API_BASE+"?type=change&id="+encodeURIComponent(myId)+"&pw="+encodeURIComponent(myPw)+"&field="+encodeURIComponent(ch.field)+"&text="+encodeURIComponent(ch.text);
+      return fetch(url).then(function(r){return r.json();}).then(function(d){ if(!d||!d.ok) throw new Error("change failed"); });
+    });
+  });
+  chain.then(function(){
+    st.textContent="変更を送りました。運営が確認して反映します。";
+    toast("変更を送りました");
+    setTimeout(function(){ closeOverlay("profileEditOverlay"); }, 900);
+  }).catch(function(){ st.textContent="送信できませんでした。電波の良いところで、もう一度お試しください。"; });
+}
+function savePwChange(){
+  var cur=$("pwCurrent").value, nw=$("pwNew").value, nw2=$("pwNew2").value;
+  var st=$("pwChangeStatus");
+  if(cur!==myPw){ st.textContent="現在のパスワードが違います。"; return; }
+  if(nw.length<8){ st.textContent="新しいパスワードは8文字以上にしてください。"; return; }
+  if(nw!==nw2){ st.textContent="新しいパスワード（確認）が一致しません。"; return; }
+  if(nw===cur){ st.textContent="現在のパスワードと同じです。違うパスワードにしてください。"; return; }
+  st.textContent="変更しています…";
+  var url=API_BASE+"?type=pwchange&id="+encodeURIComponent(myId)+"&pw="+encodeURIComponent(cur)+"&newpw="+encodeURIComponent(nw);
+  fetch(url).then(function(r){return r.json();}).then(function(d){
+    if(!d||!d.ok) throw new Error("pwchange failed");
+    myPw=nw;
+    try{ localStorage.setItem("mm_mate_pw", nw); }catch(e){}
+    st.textContent="パスワードを変更しました。";
+    toast("パスワードを変更しました");
+    setTimeout(function(){ closeOverlay("pwChangeOverlay"); }, 900);
+  }).catch(function(){ st.textContent="変更できませんでした。現在のパスワードを確認して、もう一度お試しください。"; });
+}
+(function(){
+  var b1=$("profileEditBtn"); if(b1) b1.addEventListener("click", openProfileEdit);
+  var b2=$("pwChangeBtn"); if(b2) b2.addEventListener("click", function(){ $("pwCurrent").value=""; $("pwNew").value=""; $("pwNew2").value=""; $("pwChangeStatus").textContent=""; openOverlay("pwChangeOverlay"); });
+  var s1=$("profileEditSave"); if(s1) s1.addEventListener("click", saveProfileEdit);
+  var s2=$("pwChangeSave"); if(s2) s2.addEventListener("click", savePwChange);
+  var k1=$("profileEditBack"); if(k1) k1.addEventListener("click", function(){ closeOverlay("profileEditOverlay"); });
+  var k2=$("pwChangeBack"); if(k2) k2.addEventListener("click", function(){ closeOverlay("pwChangeOverlay"); });
+})();
 // 返ってきた profile を、ホームの挨拶とマイ情報へ反映する（本名は出さず表示名のみ）
         function applyProfile(p, id){
           myProfile = p; myId = id;
