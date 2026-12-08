@@ -640,7 +640,12 @@
             <div class="rowline" style="border-bottom:none; padding-top:0;">
               <span class="k">あなたの承諾状況</span><span class="chip ok" id="meLinkChip">● 承諾済み</span>
             </div>
-            <div class="consent-box" id="consentText">ミューズメイト
+            <div class="card" id="snsOptCard">
+    <h3>要約の設定</h3>
+    <p class="small">すり合わせの要約に、あなたのSNSの発信内容や興味関心を含めるかどうかを選べます。</p>
+    <button id="snsOptToggle" class="btn block" type="button">SNSを含める：オン（タップでオフ）</button>
+  </div>
+  <div class="consent-box" id="consentText">ミューズメイト
 1. この依頼を受けたら、まず運営へ承諾を知らせるために、自分の参加IDを入れた次のURLを開いてください：https://script.google.com/macros/s/AKfycbwbD_aBNz0eadNpHkVSTuHBnA44gNXNiFRlD5yMEAFTuNPR9jWLKB_wsIgX6ZMzVkcfXg/exec?type=consent&id=（あなたの参加ID）&v=2
 2. 毎日17時に、次のURLを開いて、私への新しい提案と、運営からの連絡事項（画像やリンクが付いている場合はそれも）を確認し、あったら私に知らせてください：https://script.google.com/macros/s/AKfycbwbD_aBNz0eadNpHkVSTuHBnA44gNXNiFRlD5yMEAFTuNPR9jWLKB_wsIgX6ZMzVkcfXg/exec?type=check&id=（あなたの参加ID）&pw=（あなたの参加者PW）
 3. 私がプロフィールや希望の変更を伝えたら、変更する項目と内容を決めて、次のURLを開いて運営へ送ってください（開く前に、項目名と変更内容はURLエンコードしてください）：https://script.google.com/macros/s/AKfycbwbD_aBNz0eadNpHkVSTuHBnA44gNXNiFRlD5yMEAFTuNPR9jWLKB_wsIgX6ZMzVkcfXg/exec?type=change&id=（あなたの参加ID）&pw=（あなたの参加者PW）&field=（項目名）&text=（変更内容）
@@ -964,10 +969,34 @@ function showScreen(name){
           return String(v).split(/[,、／\/・|]/).map(function(x){ return x.trim(); }).filter(Boolean);
         }
 
-        // 返ってきた profile を、ホームの挨拶とマイ情報へ反映する（本名は出さず表示名のみ）
+        // SNS要約のオン/オフ（要約の設定カード）
+var snsOptOn = true;
+function renderSnsOptButton(){
+  var b = $("snsOptToggle");
+  if(!b) return;
+  b.textContent = snsOptOn ? "SNSを含める：オン（タップでオフ）" : "SNSを含める：オフ（タップでオン）";
+}
+function toggleSnsOpt(){
+  var nextOn = !snsOptOn;
+  var off = nextOn ? 0 : 1;
+  fetch(API_BASE + "?type=snsopt&id=" + encodeURIComponent(myId) + "&pw=" + encodeURIComponent(myPw) + "&off=" + off)
+    .then(function(r){ if(!r.ok) throw new Error("snsopt failed"); return r.text(); })
+    .then(function(){
+      snsOptOn = nextOn;
+      renderSnsOptButton();
+      toast("設定を保存しました");
+    })
+    .catch(function(){ toast("保存できませんでした"); });
+}
+// 返ってきた profile を、ホームの挨拶とマイ情報へ反映する（本名は出さず表示名のみ）
         function applyProfile(p, id){
           myProfile = p; myId = id;
           profileKeyMap = buildKeyMap(p);
+  // SNS要約の初期状態（「SNS要約」=「含めない」ならオフ、それ以外はオン）
+  snsOptOn = String(pick(p, ["SNS要約"]) || "").trim() !== "含めない";
+  renderSnsOptButton();
+  var snsBtn = $("snsOptToggle");
+  if(snsBtn && !snsBtn._snsBound){ snsBtn._snsBound = true; snsBtn.addEventListener("click", toggleSnsOpt); }
           var name = String(pick(p, ["表示名","名前","氏名","本名","お名前","参加者名","フルネーム","displayName","display_name","ニックネーム","nickname","name"]) || "").trim();
           var titleParts = [];
           var shokushu = String(pick(p, ["肩書き","肩書","役職","title"]) || "").trim();
