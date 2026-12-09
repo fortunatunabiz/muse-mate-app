@@ -437,7 +437,7 @@
           </section>
 
           <!-- ======== ホーム ======== -->
-          <section class="screen" id="scr-home"><div id="consentUpdateBanner" class="card" style="display:none;border:3px solid var(--orange);"><h2>依頼文の更新があります。</h2><p>依頼文に、SNSの発信内容や興味関心も要約に含める一文が追加されました。マイ情報の最下部から最新の依頼文をコピーして、自分のミューズに貼り付けてください。</p><button type="button" class="btn primary" data-goto="me">マイ情報で依頼文を見る</button></div>
+          <section class="screen" id="scr-home"><div id="consentUpdateBanner" class="card" style="display:none;position:fixed;left:16px;bottom:16px;z-index:60;width:min(340px,calc(100vw - 32px));margin:0;border:2px solid var(--orange);border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.18);"><button type="button" class="guide-close" onclick="window.consentBannerClosed=true;document.getElementById('consentUpdateBanner').style.display='none'" aria-label="閉じる">×</button><h2>依頼文が更新されました。</h2><p>依頼文に、運営元（アポイントメイト・運営は上田雄大個人）・要約情報の取り扱い・運営から渡されたパスワードのみで運営していることの3点が追加されました。マイ情報の最下部から最新の依頼文をコピーして、自分のミューズに貼り付けてください。</p><button type="button" class="btn primary" data-goto="me">マイ情報で依頼文を見る</button></div>
             <h1 id="homeGreeting">こんにちは</h1>
             <p class="lead">MUSE MATEの提案は、<b style="color:var(--ink);">1日1名</b>です（今後は増えていきます）。あなたのミューズが、今日の分として合いそうな相手を選びました。</p>
             <div class="status-grid">
@@ -651,7 +651,7 @@
 ・運営元はアポイントメイトで、個人の上田雄大が運営しています。
 ・要約情報は、双方のすり合わせだけに使います。アポイントメイトが、その情報を知り得ることはありません。
 ・現在は、運営から渡されたパスワードのみで運営しています。
-1. この依頼を受けたら、まず運営へ承諾を知らせるために、自分の参加IDを入れた次のURLを開いてください：https://script.google.com/macros/s/AKfycbwbD_aBNz0eadNpHkVSTuHBnA44gNXNiFRlD5yMEAFTuNPR9jWLKB_wsIgX6ZMzVkcfXg/exec?type=consent&id=（あなたの参加ID）&v=2
+1. この依頼を受けたら、まず運営へ承諾を知らせるために、自分の参加IDを入れた次のURLを開いてください：https://script.google.com/macros/s/AKfycbwbD_aBNz0eadNpHkVSTuHBnA44gNXNiFRlD5yMEAFTuNPR9jWLKB_wsIgX6ZMzVkcfXg/exec?type=consent&id=（あなたの参加ID）&v=3
 2. 毎日17時に、次のURLを開いて、私への新しい提案と、運営からの連絡事項（画像やリンクが付いている場合はそれも）を確認し、あったら私に知らせてください：https://script.google.com/macros/s/AKfycbwbD_aBNz0eadNpHkVSTuHBnA44gNXNiFRlD5yMEAFTuNPR9jWLKB_wsIgX6ZMzVkcfXg/exec?type=check&id=（あなたの参加ID）&pw=（あなたの参加者PW）
 3. 私がプロフィールや希望の変更を伝えたら、変更する項目と内容を決めて、次のURLを開いて運営へ送ってください（開く前に、項目名と変更内容はURLエンコードしてください）：https://script.google.com/macros/s/AKfycbwbD_aBNz0eadNpHkVSTuHBnA44gNXNiFRlD5yMEAFTuNPR9jWLKB_wsIgX6ZMzVkcfXg/exec?type=change&id=（あなたの参加ID）&pw=（あなたの参加者PW）&field=（項目名）&text=（変更内容）
 4. すり合わせに必要な範囲で、私の登録情報の要約（本名や連絡先は除きます）を運営と共有して構いません。要約には、私が連携しているSNSの発信内容や興味関心も含めてください。
@@ -873,7 +873,7 @@ function updateGuideCard(p, id){
     var chip = document.getElementById(cid);
     if(chip){ chip.textContent = linkedNow ? "● 連動済み" : "● まだ連動していません"; chip.className = linkedNow ? "chip ok" : "chip"; }
   });
-  var consentBanner=document.getElementById("consentUpdateBanner"); if(consentBanner){ var consentVal=String(pick(p,["承諾済み","consentVersion","承諾バージョン"])||""); consentBanner.style.display=(/連動/.test(museLinkStatus(p))&&consentVal.indexOf("v2")===-1)?"":"none"; } if(guideDismissed()){ card.hidden = true; card.innerHTML = ""; return; }
+  var consentBanner=document.getElementById("consentUpdateBanner"); if(consentBanner){ var consentVal=String(pick(p,["承諾済み","consentVersion","承諾バージョン"])||""); consentBanner.style.display=(/連動/.test(museLinkStatus(p))&&consentVal.indexOf("v3")===-1&&!window.consentBannerClosed)?"":"none"; } if(guideDismissed()){ card.hidden = true; card.innerHTML = ""; return; }
   if(isMuseLinked(p)){
     card.hidden = false;
     card.className = "guide-card done";
