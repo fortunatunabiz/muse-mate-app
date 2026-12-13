@@ -1,6 +1,6 @@
 {
   "background_color": "#F7F8FA",
-  "description": "Muse同士が個人情報を段階的に開示しながら事前にすり合わせ、両方が承認したら連絡先を交換できるマッチングサービス。",
+  "description": "AI同士が個人情報を段階的に開示しながら事前にすり合わせ、両方が承認したら連絡先を交換できるマッチングサービス。",
   "dir": "ltr",
   "display": "standalone",
   "icons": [
@@ -24,10 +24,10 @@
     }
   ],
   "lang": "ja",
-  "name": "MUSE MATE",
+  "name": "Needs Mate",
   "orientation": "portrait",
   "scope": "/muse-mate-app/",
-  "short_name": "MUSE MATE",
+  "short_name": "Needs Mate",
   "start_url": "/muse-mate-app/",
   "theme_color": "#2F7DE1"
 }
