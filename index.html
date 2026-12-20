@@ -1274,7 +1274,7 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
           var l1 = [m[5], m[6]].filter(Boolean).join("・");
           if(m[7]) l1 += (l1 ? "　" : "") + m[7];
           if(m[8]) l1 += "（出身：" + m[8] + "）";
-          if(l1) h += '<span class="mmeta" style="display:block;">'+esc(l1)+'</span>';
+          if(l1) h += '<span class="mmeta" style="display:block; white-space:nowrap; font-size:11.5px;">'+esc(l1)+'</span>';
           var l2 = [m[9], m[10]].filter(Boolean).join("／");
           if(l2) h += '<span class="mmeta" style="display:block;">'+esc(l2)+'</span>';
           if(m[14]) h += '<span class="mmeta" style="display:block;">🏢 '+esc(m[14])+'</span>';
