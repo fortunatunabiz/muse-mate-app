@@ -576,6 +576,17 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
       .search-wrap{ margin:14px 0 8px; }
 .search-clear.show{ display:flex; }
   </style>
+
+  <style>
+    /* 横スクロール・横移動の防止（2026-12-20） */
+    html, body { overflow-x: clip; }
+    @supports not (overflow: clip) { html, body { overflow-x: hidden; } }
+    body { max-width: 100%; }
+    img, video, canvas { max-width: 100%; }
+    .screen, .wrap, #app, main, section, article, form { max-width: 100%; }
+    div, p, span, dd, dt, li { overflow-wrap: break-word; }
+    a { overflow-wrap: anywhere; }
+  </style>
 </head>
   <body>
     <header class="appheader hidden" id="appHeader">
