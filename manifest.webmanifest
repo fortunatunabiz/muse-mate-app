@@ -24,10 +24,10 @@
     }
   ],
   "lang": "ja",
-  "name": "Needs Mate",
+  "name": "アポミー",
   "orientation": "portrait",
   "scope": "/muse-mate-app/",
-  "short_name": "Needs Mate",
+  "short_name": "アポミー",
   "start_url": "/muse-mate-app/",
   "theme_color": "#fe0100"
 }
