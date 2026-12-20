@@ -1351,22 +1351,22 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
           var f = state.filters;
           var q = state.q.trim().toLowerCase();
           filtered = LISTED.filter(function(m){
-            if(state.band==="new" && m[1]!==4) return false;
-            if(state.band==="president" && !m[15]) return false;
-            if(state.band==="salon" && !SALON_IDS[m[0]]) return false;
-            if(state.band==="bands"){
+            if(!q && state.band==="new" && m[1]!==4) return false;
+            if(!q && state.band==="president" && !m[15]) return false;
+            if(!q && state.band==="salon" && !SALON_IDS[m[0]]) return false;
+            if(!q && state.band==="bands"){
               var n = parseInt(m[0], 10);
               if(!(n >= state.bandStart && n <= state.bandStart + 99)) return false;
             }
             var isChecked = !!checkedSet[m[0]];
-            if(state.check==="checked" && !isChecked) return false;
-            if(state.check==="unchecked" && isChecked) return false;
-            if(f.gender && m[5] !== f.gender) return false;
-            if(f.ages.length && f.ages.indexOf(m[6]) === -1) return false;
-            if(f.regions.length && f.regions.indexOf(regionOf(m[7])) === -1) return false;
-            if(f.industries.length && f.industries.indexOf(m[9]) === -1) return false;
-            if(f.jobs.length && f.jobs.indexOf(m[10]) === -1) return false;
-            if(f.tags.length){
+            if(!q && state.check==="checked" && !isChecked) return false;
+            if(!q && state.check==="unchecked" && isChecked) return false;
+            if(!q && f.gender && m[5] !== f.gender) return false;
+            if(!q && f.ages.length && f.ages.indexOf(m[6]) === -1) return false;
+            if(!q && f.regions.length && f.regions.indexOf(regionOf(m[7])) === -1) return false;
+            if(!q && f.industries.length && f.industries.indexOf(m[9]) === -1) return false;
+            if(!q && f.jobs.length && f.jobs.indexOf(m[10]) === -1) return false;
+            if(!q && f.tags.length){
               var tg = tagsList(m);
               var hit = f.tags.some(function(t){ return tg.indexOf(t) !== -1; });
               if(!hit) return false;
