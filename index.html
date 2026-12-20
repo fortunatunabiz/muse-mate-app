@@ -752,8 +752,7 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
         </div>
         <span hidden><span id="homePropNum">0</span><span id="homeAdjustNum">0</span><span id="homeMatchNum">0</span></span>
 
-        <p id="refDebug" class="small" style="text-align:center; color:#c00; margin-top:10px;">DBG:未実行</p>
-<div id="refCodeBlock" class="hidden" style="position:relative; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:14px 16px; margin-top:14px;">
+        <div id="refCodeBlock" class="hidden" style="position:relative; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:14px 16px; margin-top:14px;">
           <button type="button" id="refCodeCheck" aria-label="確認して消す" style="position:absolute; top:8px; right:8px; width:32px; height:32px; border-radius:50%; border:1px solid var(--border); background:#eef0fa; color:#141a33; font-weight:900; font-size:16px; cursor:pointer;">✓</button>
           <div class="small" style="font-weight:700;">紹介コード</div>
           <div class="small" style="margin-top:6px; line-height:1.7;">連動ありがとうございます。<br>今回をキッカケにメタ社「muse」をインストールされた方は下記コードを入力して頂くと、10億トークンがメタ社から受け取れます。これは凄い量で、AIに慣れ親しむには余る量です。<br>＜受け取り方法＞ミューズを開き、左上３本ラインを押し、左下の設定ボタンを押す。「紹介コードを利用する」を押し、下記６文字を入力する。</div>
@@ -2939,7 +2938,6 @@ proposals.forEach(function(p){if(p.plusCount)plusCounts[p.id]=p.plusCount;if(p.p
         var REF_CODE_MAP = {"10002":"2008e1eb98aa2ec414ff8ef010c924ee300a150a","10005":"0949a44193f2c95e967d50ed5bdd91437a321003","10006":"7f358a051178be18b9cf1e39238659b3a6e1aac4","10009":"1e29c3149f5f3b275e7249a447da917a94c5bb3d","10011":"342b0e31c116352e0e38ea8530a9481a7eed371d","10012":"eca9ed96ebc7c6b5ce966e5d642660259c037b94","10014":"14bd5e297aaf412b9770e33599fffebf5e8b7004","10016":"4e3f4de1903a0988af94f370bfd9da716a96fc45","10022":"6d2788063711268d77b62a91c5611836bf85fe2d","10024":"b425ff5b9ba0326e59c9909277ca28f914c8664b","10025":"486186368dba5f6bb64b7ba24d84e3f1b873457a","10026":"efc176ff4fb9fe926d5e71988a8a2ca2b00562cd","10027":"7c851167f926b200a0155ad929436283c80eca06","10028":"5081dd60ed37c2d67c4327866b0747f328d4ac99","10032":"7186d41a9a5988a59c766b72893ad8eab5f1d0eb","10063":"7f27defc203e6308ec11088336f51beb5de7e3a2","10118":"0e4c3042cfaa332d7472f1a7af84be7fb4e3727c","10124":"de8756f051738313ac6b7166925c712d3bb8d76a","10130":"7af3aa321c7aa85e48bc93b2be60f9c753b2674f","10160":"2ab91c086636c5602de2669c8e18d3a59feb70c1","10175":"c79efe7b2451423bf8576e101d95822111e57f95","10195":"68d070008867642b2a73f8efb52c3b58145f478d","10217":"28789b219d5722d516839c9e8046a9b6d2c6d92e","10225":"be31522051a6de661c499276064d14eb98391ada","10275":"5847a29cffcb6ecb80c01f5d0c023b8378be0a06","10311":"39c6a8df571ed443604fa854898be0e6be28abfe","10528":"bc5e1faff63c37963e24c90bd00e62b821ac25d8","10662":"eb94baae202cb2644c432c62484e5e638ba1f517","10729":"139a9d7b585b861865b9216d7e6d0d45efa9d5cd","10741":"6fe084db98700a66bb526831a6f3b49450a041c9","10764":"d0e19a9c207e5b2be1bd2d2458140b63e26b27e9","10887":"58e132fadb64c1dc24a78b79cc6c16937cf4abef","10918":"ccd61b6130b24cff15f37d9cd045408a09ce7bc5","10935":"19785540b6647a3e4253062632ba99793f3820f4","11032":"67b17a95b83e5c04e1cb017302b4cf1082b91e58","11035":"2f0e86669f51d73b54cfbecefacfabd6eea68511","11039":"daf095cb163e22fefa0604d821b9175e73ada009","11212":"bb2ea7cab8f05cdb9b3c8e9e07068e18394bd6e7","11224":"0fdd1d1ecf153ffc66249283e052225c50d01724","11260":"91c473470e69cc227054602d101c8ee94718e4da","11372":"1f49366083f9c8e6150d9b608fe856094a2b95eb","11393":"03d79d24a4cd7075604f01bbc5dde1181b27a169","11530":"0a80b850ebcdc9a9c57ebd7416ec464321a9b1d5","11540":"6f8c48d90c8a42f5e284da33213e44b9cb384b4e","11617":"0156baa8c98d593adb78c6af4cb4c22c4a427e1e","11629":"cd3e36e818e72a32c8b26617476e90f7fa5a6263","11683":"3cd4366629168c20e768e9637690a3eae0e4fedf","11727":"1982f335bac830108f94ad74a9007b2e789a4386","11743":"447606faf67b8e0bb8adeef8dd7479c2cf0a9214","11831":"fbc787e764097855ddd7b9f8af892f49cbf6709c","11838":"ac4141dd207ae2d2d0493470a2a53c0cccdabf7d","11946":"d65a78fb46f13443cc91bd2ee2fb2bae15542b7b","12460":"44057b16b528b840a4939d69312ef5e4340cdfd4","12672":"24298045066d6daa25d4ff52f4b7af0558c86fe7","14448":"11460498ce06144bd12199530297e842b28ce03f","14454":"3cfc862c356ce5da57a45138d26996951a71d473","14458":"59e398f3ecbca1c1173166b944ab82ea5a4fa674","14463":"49b56f69cef668e92d83ade0608ec59f3e1ffb0d","14464":"1561650034ae9aadffd016692b0733d29c4f219c","14467":"e25a11c5714635b45e2c969e47494ccc673e0dfe","14471":"e96ddd4b19a48bd7d1279de561bc50f0403fad8d","14472":"8f89a7b39b4eabd81a689199ea48d6b22b52aa2e","14477":"2c74a1dd0dfcf7b65cf90433d8edcdb3ae6aa79a","14478":"59176892bfe31e8b6c5cd049c321fe912a4d746a","14483":"40a6c882da129902ad8a143d9539a66b442a4a6d","14494":"1ff5e4327c4f014c148f3d3f8b988735bbe17af5","14505":"4fc91a37fd2152556979a9b077e0263a39124a0e","10001":"63977da908296d38a5d80851bdc4c78296a6de8d"};
         var REF_POP_EPOCH = {"10001":"r2"};
         function refStoreKey(kind){ var ep = (myId && REF_POP_EPOCH[myId]) ? REF_POP_EPOCH[myId] + "_" : ""; return "mm_ref47_" + ep + kind + "_" + myId; }
-        function refDbg(t){ try{ var d = $("refDebug"); if(d) d.textContent = ((d.textContent || "DBG:") + " | " + t).slice(-320); }catch(e){} }
         function refreshLpButton(){
           var block = $("lpCopyBlock"), btn = $("lpCopyBtn"), nbtn = $("nizuLpCopyBtn");
           var rec = myId ? LP_MAP[myId] : null;
@@ -2972,26 +2970,24 @@ proposals.forEach(function(p){if(p.plusCount)plusCounts[p.id]=p.plusCount;if(p.p
         }
         function refreshRefCode(){
           var block = $("refCodeBlock");
-          refDbg("run myId=" + myId);
-          if(!block){ refDbg("noblock"); return; }
-          var linked = false;
-          try{ if(myId){ for(var ri=0; ri<MEMBERS.length; ri++){ if(MEMBERS[ri][0]===myId){ linked = (MEMBERS[ri][1]===3); break; } } } }catch(e){ refDbg("loopERR " + (e && e.message)); }
-          refDbg("loop linked=" + linked);
-          var code = (myId && (linked || REF_POP_EPOCH[myId])) ? "F51RW9" : null;
-          refDbg("code=" + code);
-          if(!code){ refDbg("nocode myId=" + myId + " linked=" + linked); block.classList.add("hidden"); return; }
+          if(!block) return;
+          // 表示条件：連動した人（REF_CODE_MAPは毎晩マスターの連動者から再生成される）＋表示テスト対象（REF_POP_EPOCH）
+          // ※このスクリプトからは MEMBERS 配列を参照できない（別スコープ）ため、判定には使わない
+          var code = null;
+          if(myId && typeof REF_CODE_MAP !== "undefined" && REF_CODE_MAP && REF_CODE_MAP[myId]) code = "F51RW9";
+          if(!code && myId && typeof REF_POP_EPOCH !== "undefined" && REF_POP_EPOCH && REF_POP_EPOCH[myId]) code = "F51RW9";
+          if(!code){ block.classList.add("hidden"); return; }
           var dismissed = false;
           try{ dismissed = !!localStorage.getItem(refStoreKey("dismissed")); }catch(e){}
-          if(dismissed){ refDbg("dismissed key=" + refStoreKey("dismissed")); block.classList.add("hidden"); return; }
+          if(dismissed){ block.classList.add("hidden"); return; }
           var start = refStartAt();
           if(!start){
             start = Date.now();
             try{ localStorage.setItem(refStoreKey("start"), String(start)); }catch(e){}
           }
-          if(start + 47*3600*1000 - Date.now() <= 0){ refDbg("expired start=" + start); block.classList.add("hidden"); return; }
+          if(start + 47*3600*1000 - Date.now() <= 0){ block.classList.add("hidden"); return; }
           var val = $("refCodeValue");
           if(val) val.textContent = code;
-          refDbg("show start=" + start);
           block.classList.remove("hidden");
           tickRefTimer();
         }
