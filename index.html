@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="manifest" href="manifest.webmanifest" />
-<meta name="theme-color" content="#2F7DE1" />
+<meta name="theme-color" content="#fe0100" />
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
     <title>Needs Mate アプリ</title>
@@ -17,12 +17,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet" />
     <style>
       :root{
-        --blue:#2f7de1; --red:#e84a3c; --yellow:#f2b705; --green:#2ea44f; --orange:#f2762e;
+        --blue:#5b6cff; --red:#e84a3c; --yellow:#f2b705; --green:#2ea44f; --orange:#f2762e;
         --line-green:#06c755;
-        --bg:#ffffff; --app-bg:#f7f8fa; --card:#ffffff; --ink:#1c2430; --ink-2:#4c586a; --ink-3:#8491a3;
-        --line:#e2e7ee; --soft:#eef2f7; --chip:#eef2f7;
+        --bg:#eef0fa; --app-bg:#eef0fa; --card:#ffffff; --ink:#1d2140; --ink-2:#6a7099; --ink-3:#9ba1c9;
+        --line:#dde1f5; --soft:#eef0fa; --chip:#eef0fa;
         --shadow:0 18px 50px rgba(20,32,52,.16);
-        --radius:18px;
+        --radius:16px;
         color-scheme:light;
       }
       @media (prefers-color-scheme: dark){
@@ -37,7 +37,7 @@
       html,body{ height:100%; }
       body{
         margin:0; background:var(--bg); color:var(--ink);
-        font-family:"Noto Sans JP", system-ui, -apple-system, "Hiragino Kaku Gothic ProN", sans-serif;
+        font-family:"Zen Kaku Gothic New","Noto Sans JP", system-ui, -apple-system, "Hiragino Kaku Gothic ProN", sans-serif;
         -webkit-font-smoothing:antialiased;
       }
       button, input, select, textarea{ font:inherit; }
@@ -64,7 +64,7 @@
 
       .brandrow{
         display:flex; align-items:center; gap:10px; padding:14px 20px 10px; flex:0 0 auto;
-        background:var(--card); border-bottom:1px solid var(--line);
+        background:var(--app-bg); border-bottom:1px solid var(--line);
       }
       .dots{ display:flex; gap:5px; }
       .dots i{ width:9px; height:9px; border-radius:50%; display:block; }
@@ -98,7 +98,7 @@
       .field label{ display:block; font-size:13px; font-weight:700; margin-bottom:6px; }
       .field input{
         width:100%; padding:12px 14px; border:1.5px solid var(--line); border-radius:12px;
-        background:var(--card); color:var(--ink); font-size:16px;
+        background:var(--soft); color:var(--ink); font-size:16px;
       }
       .field input:focus{ outline:2px solid var(--blue); outline-offset:1px; border-color:transparent; }
       .btn{
@@ -171,14 +171,14 @@
         font-size:12px; font-weight:700; padding:5px 11px; border-radius:999px; line-height:1.4;
       }
       .chip.ok{ background:rgba(46,164,79,.14); color:var(--green); }
-      .chip.blue{ background:rgba(47,125,225,.13); color:var(--blue); }
+      .chip.blue{ background:rgba(91,108,255,.13); color:var(--blue); }
       .chip.orange{ background:rgba(242,118,46,.14); color:var(--orange); }
       .chip.red{ background:rgba(232,74,60,.12); color:var(--red); }
       .chip.yellow{ background:rgba(242,183,5,.18); color:#8a6400; }
       @media (prefers-color-scheme: dark){ .chip.yellow{ color:var(--yellow); } }
       /* フォロワーバッジ（一番多いSNS＋人数） */
       .follower-badge{
-        display:inline-flex; align-items:center; gap:5px; background:rgba(47,125,225,.13); color:var(--blue);
+        display:inline-flex; align-items:center; gap:5px; background:rgba(91,108,255,.13); color:var(--blue);
         font-size:12px; font-weight:900; padding:5px 11px; border-radius:999px; line-height:1.4;
       }
 
@@ -197,7 +197,7 @@
 
       /* ---------- proposal cards ---------- */
       .pcard{
-        background:var(--card); border:1px solid var(--line); border-radius:22px; overflow:hidden; margin:14px 0;
+        background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; margin:14px 0;
         text-align:left; width:100%; padding:0; color:var(--ink); display:block;
       }
       .pcard .cover{ display:block; height:86px; position:relative; }
@@ -282,12 +282,17 @@
       .bubble.muse{ align-self:flex-start; background:var(--card); border:1px solid var(--line); border-bottom-left-radius:5px; }
       .bubble .who{ display:block; font-size:11px; font-weight:700; opacity:.75; margin-bottom:2px; }
       textarea{
-        width:100%; border:1.5px solid var(--line); border-radius:12px; background:var(--card); color:var(--ink);
+        width:100%; border:1.5px solid var(--line); border-radius:12px; background:var(--soft); color:var(--ink);
         padding:11px 13px; font-size:15px; resize:vertical; min-height:64px;
       }
       textarea:focus{ outline:2px solid var(--blue); outline-offset:1px; border-color:transparent; }
       select{
-        padding:9px 12px; border:1.5px solid var(--line); border-radius:12px; background:var(--card); color:var(--ink); font-size:15px;
+        padding:9px 12px; border:1.5px solid var(--line); border-radius:12px; background:var(--soft); color:var(--ink); font-size:15px;
+      }
+      /* overlay内の素のテキスト/パスワード入力欄（プロフィール変更・パスワード変更） */
+      .overlay input[type="text"], .overlay input[type="password"]{
+        width:100%; padding:11px 13px; border:1.5px solid var(--line); border-radius:12px;
+        background:var(--soft); color:var(--ink); font-size:15px;
       }
       .rowline{ display:flex; align-items:center; gap:10px; justify-content:space-between; padding:10px 0; border-bottom:1px dashed var(--line); font-size:14px; }
       .rowline:last-child{ border-bottom:none; }
@@ -350,18 +355,28 @@
 
       /* ---------- bottom nav ---------- */
       nav.tabbar{
-        flex:0 0 auto; flex-shrink:0; display:none; background:var(--card); border-top:1px solid var(--line);
-        padding:6px 6px calc(6px + env(safe-area-inset-bottom));
+        flex:0 0 auto; flex-shrink:0; display:none; background:#ffffff; border-top:1px solid var(--line);
+        padding:0;
         position:sticky; bottom:0; z-index:50;
       }
-      nav.tabbar.show{ display:flex; }
+      nav.tabbar.show{ display:flex; flex-direction:column; }
+      nav.tabbar .tabrow{ display:flex; }
+      nav.tabbar .tabrow[hidden]{ display:none; }
+      #tabRowMain{ background:#facc15; padding:6px 6px calc(6px + env(safe-area-inset-bottom)); }
+      nav.tabbar.linked #tabRowMain{ padding-bottom:6px; }
+      #tabRowSub{ background:#7dd3fc; padding:6px 6px calc(6px + env(safe-area-inset-bottom)); }
       nav.tabbar button{
-        flex:1; border:none; background:none; color:var(--ink-3); padding:7px 2px 5px; border-radius:12px;
+        flex:1; border:none; background:none; color:rgba(20,26,51,.55); padding:7px 2px 5px; border-radius:12px;
         display:flex; flex-direction:column; align-items:center; gap:3px; font-size:11px; font-weight:700; min-height:52px;
         position:relative;
       }
-      nav.tabbar button.on{ color:var(--blue); }
-      nav.tabbar svg{ width:23px; height:23px; }
+      nav.tabbar button.on{ color:#141a33; }
+      #tabRowSub button{ color:rgba(12,74,110,.55); }
+      #tabRowSub button.on{ color:#0c4a6e; }
+      nav.tabbar svg{ width:20px; height:20px; }
+      /* 2行メニュー表示時は本文の下部余白とトースト位置を広げ、メニューと重ならないようにする */
+      .phone.tabs2 main .screen{ padding-bottom:120px; }
+      .phone.tabs2 .toast{ bottom:160px; }
       .badge{
         position:absolute; top:2px; right:calc(50% - 22px); background:var(--red); color:#fff; font-size:10.5px;
         min-width:19px; height:19px; border-radius:999px; display:flex; align-items:center; justify-content:center; padding:0 5px; font-weight:900;
@@ -764,6 +779,7 @@
         </div>
 
         <nav class="tabbar" id="tabbar" aria-label="メインメニュー">
+        <div class="tabrow" id="tabRowMain">
           <button type="button" data-tab="home" class="on">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/></svg>
             ホーム
@@ -784,6 +800,14 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg>
             マイ情報
           </button>
+        
+        </div>
+        <div class="tabrow" id="tabRowSub" hidden>
+          <button type="button" data-tab="me" id="tabNeeds">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/></svg>
+            ニーズ
+          </button>
+        </div>
         </nav>
 
         <div class="toast" id="toast" role="status"></div>
@@ -905,6 +929,33 @@ function isMuseLinked(p){
   if(/連動|承諾済|連携済/.test(v)) return true;
   try { return localStorage.getItem("mm_muse_linked_" + guideUserId()) === "1"; } catch(e) { return false; }
 }
+/* 下部メニューの行分け：未連動=黄色1行（5ボタン）／連動=1行目 黄色（ホーム・つながり・マイ情報）＋2行目 水色（提案・調整・ニーズ）
+   連動判定は既存の isMuseLinked() をそのまま使う。プロフィール読み込み完了後（applyProfile等）から呼ばれる。 */
+function applyTabLayout(p){
+  var nav = document.getElementById("tabbar");
+  var mainRow = document.getElementById("tabRowMain");
+  var subRow = document.getElementById("tabRowSub");
+  if(!nav || !mainRow || !subRow) return;
+  var needsBtn = document.getElementById("tabNeeds");
+  var bProps = nav.querySelector('button[data-tab="props"]');
+  var bAdjust = nav.querySelector('button[data-tab="adjust"]');
+  var bLinks = nav.querySelector('button[data-tab="links"]');
+  var linked = false;
+  try { linked = isMuseLinked(p || {}); } catch(e) { linked = false; }
+  if(linked){
+    if(bProps) subRow.insertBefore(bProps, needsBtn);
+    if(bAdjust) subRow.insertBefore(bAdjust, needsBtn);
+    subRow.hidden = false;
+    nav.classList.add("linked");
+  } else {
+    if(bProps && bLinks) mainRow.insertBefore(bProps, bLinks);
+    if(bAdjust && bLinks) mainRow.insertBefore(bAdjust, bLinks);
+    subRow.hidden = true;
+    nav.classList.remove("linked");
+  }
+  var phone = document.getElementById("phone");
+  if(phone) phone.classList.toggle("tabs2", linked);
+}
 function guideDismissed(){
   try { return localStorage.getItem("mm_guide_dismissed_" + guideUserId()) === "1"; } catch(e) { return false; }
 }
@@ -966,6 +1017,7 @@ function copyGuideConsent(){
 function confirmMuseLinked(){
   try { localStorage.setItem("mm_muse_linked_" + guideUserId(), "1"); } catch(e) {}
   updateGuideCard(myProfile || {}, myId || "");
+  applyTabLayout(myProfile || {});
 }
 function dismissGuideCard(){
   try { localStorage.setItem("mm_guide_dismissed_" + guideUserId(), "1"); } catch(e) {}
@@ -1377,6 +1429,7 @@ function savePwChange(){
             pu.classList.remove("hidden");
   updateGuideCard(p, id);
           }
+          applyTabLayout(p);
         }
 
         // 参加者マスターから自分のプロフィールを読み直す（ログイン情報はこの画面を開いている間だけ保持）
@@ -1462,6 +1515,7 @@ function savePwChange(){
         $("logoutBtn").addEventListener("click", function(){
           myPw = ""; myProfile = null; myId = "";
           $("tabbar").classList.remove("show");
+          applyTabLayout(null);
           closeOverlay("detailOverlay"); closeOverlay("matchOverlay");
           showScreen("login");
         });
