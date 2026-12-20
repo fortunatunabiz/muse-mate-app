@@ -255,6 +255,7 @@
       .bdg.pink{ background:#ec4899; color:#fff; }
       .bdg.gray{ background:rgba(120,124,160,.18); color:inherit; opacity:.85; }
       .bdg.st-linked{ background:#15803d; color:#fff; }
+      .bdg.st-needsmate{ background:#2563eb; color:#fff; }
       .bdg.st-log{ background:var(--accent); color:var(--on-accent); }
       .bdg.st-input{ background:#eef0f6; color:#374151; }
       .tagrow{ display:flex; gap:4px; flex-wrap:wrap; }
@@ -1264,8 +1265,7 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
           if(m[15]) h += '<span class="bdg gold">♛ 社長</span>';
           if(isSalon(m)) h += '<span class="bdg amber">井口智明オンサロ</span>';
           var st = statusBadgeLabel(m);
-          if(st === "連動") h += '<span class="bdg st-linked">連動</span>';
-          else if(st === "ログ") h += '<span class="bdg st-log">ログ</span>';
+          if(st === "連動") h += '<span class="bdg st-needsmate">ニーズメイト</span>';
           else if(st === "入力") h += '<span class="bdg st-input">入力</span>';
           return h;
         }
