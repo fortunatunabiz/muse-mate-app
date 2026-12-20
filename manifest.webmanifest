@@ -1,5 +1,5 @@
 {
-  "background_color": "#F7F8FA",
+  "background_color": "#fe0100",
   "description": "AI同士が個人情報を段階的に開示しながら事前にすり合わせ、両方が承認したら連絡先を交換できるマッチングサービス。",
   "dir": "ltr",
   "display": "standalone",
@@ -29,5 +29,5 @@
   "scope": "/muse-mate-app/",
   "short_name": "Needs Mate",
   "start_url": "/muse-mate-app/",
-  "theme_color": "#2F7DE1"
+  "theme_color": "#fe0100"
 }
