@@ -584,6 +584,8 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
 
   <style>
     /* 横スクロール・横移動の防止（2026-12-20） */
+    /* 全要素 border-box（元の設計にあった指定が移植で欠落し、カードが width:100%+padding 分はみ出していた。2026-12-21 殿の指摘で復旧） */
+    *, *::before, *::after { box-sizing: border-box; }
     html, body { overflow-x: clip; }
     @supports not (overflow: clip) { html, body { overflow-x: hidden; } }
     body { max-width: 100%; }
