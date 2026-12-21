@@ -2399,8 +2399,16 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
           var el = $("searchRegionExpiry"); if(!el) return;
           var input = $("memberSearch");
           var q = input ? input.value : "";
-          if(looksLikeRegion(q) || state.filters.regions.length || state.filters.prefs.length){ el.textContent = "地域検索機能の有効期限：" + regionExpiryText(); el.classList.remove("hidden"); }
+          if(looksLikeRegion(q) || state.filters.regions.length || state.filters.prefs.length){ el.textContent = "地域検索機能の有効期限：" + regionExpiryText(); el.classList.remove("hidden"); fireRegionUse(); }
           else { el.classList.add("hidden"); }
+        }
+        function fireRegionUse(){
+          try{
+            if(sessionStorage.getItem("apomy_regionuse")) return;
+            sessionStorage.setItem("apomy_regionuse", "1");
+            if(!myId || !myPw) return;
+            fetch(API_BASE + "?type=regionuse&id=" + encodeURIComponent(myId) + "&pw=" + encodeURIComponent(myPw)).catch(function(){});
+          }catch(e){}
         }
         function regionEntitled(){
           var today = new Date(); today.setHours(0,0,0,0);
@@ -2444,6 +2452,7 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
           });
           var total = list.length;
           var active = !!q || !!regionFilter || !!regionPrefFilter;
+          if(active) fireRegionUse();
           $("regionMeta").innerHTML = active ? '全<b>' + total.toLocaleString("ja-JP") + '</b>名' : "都道府県や市区町村の名前を入力するか、地方を選んでください。";
           $("regionList").innerHTML = active ? list.slice(0, 100).map(memberCardHtml).join("") : "";
           $("regionNoResult").classList.toggle("hidden", !(active && total === 0));
@@ -2486,7 +2495,7 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
           });
         });
         $("regionBackBtn").addEventListener("click", function(){ showScreen("me"); });
-        $("addonRegionBtn").addEventListener("click", function(){ showScreen("region"); renderRegion(); window.scrollTo(0, 0); });
+        $("addonRegionBtn").addEventListener("click", function(){ fireRegionUse(); showScreen("region"); renderRegion(); window.scrollTo(0, 0); });
 
         /* ---------- プロフィール変更フォーム（アポミー2の ProfileEditForm と同型） ---------- */
         var TAG_OPTIONS = ["ビジネスマッチング","異業種交流会","オンライン交流会","カフェ会","イベント","主催者"];
