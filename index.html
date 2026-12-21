@@ -1700,7 +1700,17 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
         });
         function isStandalone(){
           var nav = window.navigator;
-          return window.matchMedia("(display-mode: standalone)").matches || nav.standalone === true;
+          if(window.matchMedia("(display-mode: standalone)").matches || nav.standalone === true) return true;
+          /* ホーム画面のアイコンからの起動は、起動URLの目印（?from=home）でも判定する。
+             ブラウザ表示で開かれる端末でも、ホーム起動ならプロフィール取得へ home=1 を付ける。 */
+          try{
+            if(new URLSearchParams(window.location.search).get("from") === "home"){
+              sessionStorage.setItem("apomy_from_home", "1");
+              return true;
+            }
+            if(sessionStorage.getItem("apomy_from_home") === "1") return true;
+          }catch(ignore){}
+          return false;
         }
         function refreshInstallUi(){
           $("installBtn").classList.remove("hidden");

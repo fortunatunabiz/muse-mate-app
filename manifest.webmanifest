@@ -28,6 +28,6 @@
   "orientation": "portrait",
   "scope": "/muse-mate-app/",
   "short_name": "アポミー",
-  "start_url": "/muse-mate-app/",
+  "start_url": "/muse-mate-app/?from=home",
   "theme_color": "#fe0100"
 }
