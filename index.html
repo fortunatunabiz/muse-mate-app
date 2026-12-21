@@ -807,6 +807,7 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
 
         <button class="banner-pres" type="button" id="presidentBanner" aria-label="プレジデントメイト社長限定マッチングを見る">♛ プレジデントメイト社長限定マッチング</button>
         <div id="searchRegionExpiry" class="hidden" style="font-size:15px;font-weight:700;color:#15803d;background:#f0fdf4;border:2px solid #16a34a;border-radius:12px;padding:10px 12px;text-align:center;margin:10px 0 0;"></div>
+        <div id="searchRegionGate" class="hidden"></div>
         <button class="banner-nm" type="button" id="nmBanner" aria-label="ニーズメイトの案内を開く"><span>♥ ニーズメイト</span><span class="sub">ＡＩ同士が要望に応えてくれる次世代型マッチング</span></button>
 
         <div class="band-row bands1" role="group" aria-label="見方の切り替え">
@@ -2466,8 +2467,17 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
           var el = $("searchRegionExpiry"); if(!el) return;
           var input = $("memberSearch");
           var q = input ? input.value : "";
-          if(looksLikeRegion(q) || state.filters.regions.length || state.filters.prefs.length){ el.textContent = "地域検索機能の有効期限：" + regionExpiryText(); el.classList.remove("hidden"); fireRegionUse(); }
+          var regionActive = looksLikeRegion(q) || state.filters.regions.length || state.filters.prefs.length;
+          if(regionActive){ el.textContent = "地域検索機能の有効期限：" + regionExpiryText(); el.classList.remove("hidden"); fireRegionUse(); }
           else { el.classList.add("hidden"); }
+          var gate = $("searchRegionGate");
+          if(gate){
+            var gated = !!(regionActive && regionLimited());
+            if(gated && !gate.innerHTML){ var rg = $("regionGate"); if(rg) gate.innerHTML = rg.innerHTML; }
+            gate.classList.toggle("hidden", !gated);
+            ["memberList", "pagerTop", "pagerBottom", "memberSearchMeta"].forEach(function(id){ var n = $(id); if(n) n.classList.toggle("hidden", gated); });
+            if(gated){ var nr = $("memberNoResult"); if(nr) nr.classList.add("hidden"); }
+          }
         }
         function fireRegionUse(){
           try{
