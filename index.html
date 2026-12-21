@@ -838,7 +838,25 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
         <h1 class="nm-title">地域検索機能</h1>
         <p class="lead" id="regionNotice" style="color:var(--text);"></p>
         <div id="regionGate" class="hidden">
-          <div class="empty">地域検索機能は有料会員の方がご利用いただけます。</div>
+          <style>
+            .region-upsell{ border:2px solid #16a34a; background:#f0fdf4; border-radius:16px; padding:20px 16px; text-align:center; margin-top:8px; }
+            .region-upsell .ru-ttl{ font-size:19px; font-weight:800; color:#15803d; margin-bottom:8px; }
+            .region-upsell .ru-lead{ font-size:14px; margin:0 0 12px; }
+            .region-upsell .ru-list{ text-align:left; font-size:14px; line-height:1.9; margin:0 auto 12px; max-width:340px; padding-left:20px; }
+            .region-upsell .ru-note{ font-size:13px; color:var(--muted); margin:0 0 14px; }
+            .region-upsell .ru-btn{ display:inline-block; background:#16a34a; color:#fff; font-weight:700; font-size:15px; padding:12px 22px; border-radius:999px; text-decoration:none; }
+          </style>
+          <div class="region-upsell">
+            <div class="ru-ttl">地域検索機能</div>
+            <p class="ru-lead">この機能は有料会員の方にご利用いただけます。</p>
+            <ul class="ru-list">
+              <li>47都道府県・8つの地方から、会いたい人を探せます</li>
+              <li>市区町村の名前でも検索できます</li>
+              <li>出身地や自己紹介文の地名でも探せます</li>
+            </ul>
+            <p class="ru-note">有料会員になると、有効期限まで地域検索機能をご利用いただけます。ご希望の方は、公式LINEからお問い合わせください。</p>
+            <a class="ru-btn" href="https://lin.ee/CgkOChp" target="_blank" rel="noopener">公式LINEで問い合わせる</a>
+          </div>
         </div>
         <div id="regionMain">
           <div class="search-box">
