@@ -1106,7 +1106,7 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
               <button class="btn block apply" type="submit" id="salonSubmitBtn">申請する</button>
             </form>
           </div>
-          <button class="btn block nmblue" type="button" id="addonNmBtn" aria-label="ニーズメイトの案内ページを開く">♥ ニーズメイト</button>
+          <button class="btn block nmblue" type="button" id="addonNmBtn" aria-label="ニーズメイトの案内ページを開く">♥ ニーズメイト <span class="nb-badge hide" id="needsBadge">0</span></button>
           <div id="meLinkRow"></div>
           <div class="link-how hidden" id="meLinkHow">
             <p>下の「ミューズへの依頼文（承諾）」にある「依頼文をコピーして自分のミューズに貼り付ける」ボタンを押し、コピーした文をご自分のMuseに貼り付けてください。連動が完了すると、提案が届くようになります。</p>
@@ -2872,6 +2872,7 @@ if(adjusting[p.id]||connected[p.id]) return;
           $("propEmpty").classList.toggle("hidden", visible>0);
           $("propBadge").textContent = remaining;
           $("propBadge").classList.toggle("hide", remaining===0);
+          var nbEl = $("needsBadge"); if(nbEl){ nbEl.textContent = proposals.length; nbEl.classList.toggle("hide", proposals.length===0); }
           $("homePropNum").textContent = remaining;
           $("homeAdjustNum").textContent = Object.keys(adjusting).length;
           $("homeMatchNum").textContent = Object.keys(connected).length;
