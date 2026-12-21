@@ -1516,12 +1516,6 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
               var map = {}; counts.forEach(function(c){ map[c.value] = c.count; });
               return order.filter(function(v){ return map[v]; }).map(function(v){ return { value:v, count:map[v] }; });
             })() },
-          { key:"regions", title:"地方", single:false, options: (function(){
-              var order = ["北海道","東北","関東","中部","近畿","中国","四国","九州・沖縄","海外"];
-              var counts = facetCounts(function(m){ return regionOf(m[7]); });
-              var map = {}; counts.forEach(function(c){ map[c.value] = c.count; });
-              return order.filter(function(v){ return map[v]; }).map(function(v){ return { value:v, count:map[v] }; });
-            })() },
           { key:"industries", title:"業種", single:false, options: facetCounts(function(m){ return m[9]; }) },
           { key:"jobs", title:"職種", single:false, options: facetCounts(function(m){ return m[10]; }) },
           { key:"tags", title:"タグ", single:false, options: (function(){
