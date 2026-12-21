@@ -21,6 +21,7 @@
         --bg:#eef0fa; --surface:#ffffff; --text:#1d2140; --dim:#6a7099; --border:#dde1f5;
         --accent:#5b6cff; --on-accent:#ffffff; --line-green:#06c755;
         --pink-bg:#fbcfe8; --pink-text:#831843; --sky-bg:#d6e9ff; --sky-text:#173a5e;
+        --yellow-bg:#fef08a; --yellow-text:#713f12;
         --navy:#141a33; --gold:#c9a227; --nav-yellow:#facc15; --nav-sky:#7dd3fc;
         --shadow:0 18px 50px rgba(20,26,51,.18);
         color-scheme:light;
@@ -30,6 +31,7 @@
           --bg:#101222; --surface:#1b1e33; --text:#eef0ff; --dim:#9aa0c7; --border:#2c3050;
           --accent:#8b96ff; --on-accent:#141736;
           --pink-bg:#6d214f; --pink-text:#ffd7ec; --sky-bg:#1e3a5f; --sky-text:#d6e9ff; --navy:#0b0e1f;
+          --yellow-bg:#713f12; --yellow-text:#fef9c3;
           --shadow:0 18px 50px rgba(0,0,0,.5);
           color-scheme:dark;
         }
@@ -227,6 +229,7 @@
       }
       .mcard.is-pink{ background:var(--pink-bg); color:var(--pink-text); }
       .mcard.is-blue{ background:var(--sky-bg); color:var(--sky-text); }
+      .mcard.is-yellow{ background:var(--yellow-bg); color:var(--yellow-text); }
       .mcard.is-pres{ background:var(--navy); color:#f5eeda; border-color:var(--gold); }
       .mcard .mhead{ display:flex; gap:12px; align-items:flex-start; width:100%; background:none; border:none; padding:0 84px 0 0; text-align:left; color:inherit; }
       .avatar{ width:56px; height:56px; border-radius:50%; object-fit:cover; flex:0 0 auto; background:rgba(120,124,160,.2); }
@@ -1189,6 +1192,7 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
           if(m[15]) return "is-pres";
           if(isFemale(m)) return "is-pink";
           if(m[5] === "男性") return "is-blue";
+          if(m[5] === "LGBTQ") return "is-yellow";
           return "";
         }
         function tagsList(m){
@@ -1585,8 +1589,8 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
           var cls = cardClass(m);
           var sheet = $("detailSheet");
           sheet.className = "sheet" + (cls === "is-pres" ? " is-pres-sheet" : "");
-          sheet.style.background = cls === "is-pink" ? "var(--pink-bg)" : cls === "is-blue" ? "var(--sky-bg)" : cls === "is-pres" ? "var(--navy)" : "";
-          sheet.style.color = cls === "is-pink" ? "var(--pink-text)" : cls === "is-blue" ? "var(--sky-text)" : cls === "is-pres" ? "#f5eeda" : "";
+          sheet.style.background = cls === "is-pink" ? "var(--pink-bg)" : cls === "is-blue" ? "var(--sky-bg)" : cls === "is-yellow" ? "var(--yellow-bg)" : cls === "is-pres" ? "var(--navy)" : "";
+          sheet.style.color = cls === "is-pink" ? "var(--pink-text)" : cls === "is-blue" ? "var(--sky-text)" : cls === "is-yellow" ? "var(--yellow-text)" : cls === "is-pres" ? "#f5eeda" : "";
           sheet.style.border = cls === "is-pres" ? "1px solid var(--gold)" : "";
           var html = '<button type="button" class="closebtn" id="detailClose" aria-label="プロフィールを閉じる">✕</button>';
           html += '<div style="position:absolute; right:56px; top:12px;">' + checkBtnHtml(m) + '</div>';
@@ -1868,6 +1872,7 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
           var style = "";
           if(cls === "is-pink") style = "background:var(--pink-bg); color:var(--pink-text);";
           else if(cls === "is-blue") style = "background:var(--sky-bg); color:var(--sky-text);";
+          else if(cls === "is-yellow") style = "background:var(--yellow-bg); color:var(--yellow-text);";
           else if(cls === "is-pres") style = "background:var(--navy); color:#f5eeda; border:1px solid var(--gold);";
           else style = "background:var(--surface);";
           var html = '<section class="owncard mcard '+cls+'" style="'+style+'" aria-label="自分のプロフィール">';
