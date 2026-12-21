@@ -409,6 +409,8 @@
       nav.tabbar .tabrow{ display:flex; }
       nav.tabbar .tabrow[hidden]{ display:none; }
       #tabRowMain{ background:var(--nav-yellow); padding-bottom:max(env(safe-area-inset-bottom, 0px), 0px); }
+      nav.tabbar button.tab-intro-pink{ background:#ec4899; color:#ffffff; }
+      nav.tabbar button.tab-intro-blue{ background:#2563eb; color:#ffffff; }
       nav.tabbar.linked #tabRowMain{ padding-bottom:0; }
       #tabRowSub{ background:var(--nav-sky); border-top:1px solid var(--border); padding-bottom:max(env(safe-area-inset-bottom, 0px), 0px); }
       nav.tabbar button{
@@ -1230,6 +1232,10 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg>
             繋がる
           </button>
+          <button type="button" id="tabApomyIntro" class="tab-intro-pink hidden" data-action="apomy-intro">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 13v7h14v-7"/></svg>
+            アポミー紹介
+          </button>
           <button type="button" data-tab="me">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg>
             マイページ
@@ -1251,6 +1257,10 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
           <button type="button" data-tab="needs">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 1 1 12 6.2a5 5 0 1 1 7.5 6.4Z"/></svg>
             ニーズ
+          </button>
+          <button type="button" id="tabNeedsIntro" class="tab-intro-blue hidden" data-action="needs-intro">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 13v7h14v-7"/></svg>
+            ニーズメイト紹介
           </button>
         </div>
       </div>
@@ -1353,6 +1363,7 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
           window.scrollTo(0, 0);
         }
         document.querySelectorAll("nav.tabbar button").forEach(function(b){
+          if(b.getAttribute("data-action")) return;
           b.addEventListener("click", function(){ showScreen(b.getAttribute("data-tab")); });
         });
         document.querySelectorAll("[data-goto]").forEach(function(el){
@@ -3372,6 +3383,10 @@ proposals.forEach(function(p){if(p.plusCount)plusCounts[p.id]=p.plusCount;if(p.p
           var nrec = myId ? NIZU_LP_MAP[myId] : null;
           var ib = $("apomyIntroBtn");
           if(ib){ if(rec) ib.classList.remove("hidden"); else ib.classList.add("hidden"); }
+          var tab1 = $("tabApomyIntro");
+          if(tab1){ if(rec) tab1.classList.remove("hidden"); else tab1.classList.add("hidden"); }
+          var tab2 = $("tabNeedsIntro");
+          if(tab2){ if(nrec) tab2.classList.remove("hidden"); else tab2.classList.add("hidden"); }
           if(btn){
             if(rec){ btn.textContent = rec[0] + "さんのアポミー専用LPをコピー"; btn.classList.remove("hidden"); }
             else btn.classList.add("hidden");
@@ -3456,6 +3471,18 @@ proposals.forEach(function(p){if(p.plusCount)plusCounts[p.id]=p.plusCount;if(p.p
         var introBtnEl = $("apomyIntroBtn");
         if(introBtnEl){ introBtnEl.addEventListener("click", function(){
           var rec = myId ? LP_MAP[myId] : null;
+          if(!rec || !rec[1]){ toast("紹介リンクがまだありません"); return; }
+          copyText(rec[1]);
+        }); }
+        var tabIntro1 = $("tabApomyIntro");
+        if(tabIntro1){ tabIntro1.addEventListener("click", function(){
+          var rec = myId ? LP_MAP[myId] : null;
+          if(!rec || !rec[1]){ toast("紹介リンクがまだありません"); return; }
+          copyText(rec[1]);
+        }); }
+        var tabIntro2 = $("tabNeedsIntro");
+        if(tabIntro2){ tabIntro2.addEventListener("click", function(){
+          var rec = myId ? NIZU_LP_MAP[myId] : null;
           if(!rec || !rec[1]){ toast("紹介リンクがまだありません"); return; }
           copyText(rec[1]);
         }); }
