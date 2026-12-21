@@ -847,6 +847,55 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
             <button type="button" class="fchip" data-region="九州">九州</button>
             <button type="button" class="fchip" data-region="海外">海外</button>
           </div>
+          <div class="band-row" id="regionPrefChips" role="group" aria-label="都道府県から選ぶ" style="margin-top:8px;">
+            <button type="button" class="fchip" data-pref="北海道">北海道</button>
+            <button type="button" class="fchip" data-pref="青森県">青森県</button>
+            <button type="button" class="fchip" data-pref="岩手県">岩手県</button>
+            <button type="button" class="fchip" data-pref="宮城県">宮城県</button>
+            <button type="button" class="fchip" data-pref="秋田県">秋田県</button>
+            <button type="button" class="fchip" data-pref="山形県">山形県</button>
+            <button type="button" class="fchip" data-pref="福島県">福島県</button>
+            <button type="button" class="fchip" data-pref="茨城県">茨城県</button>
+            <button type="button" class="fchip" data-pref="栃木県">栃木県</button>
+            <button type="button" class="fchip" data-pref="群馬県">群馬県</button>
+            <button type="button" class="fchip" data-pref="埼玉県">埼玉県</button>
+            <button type="button" class="fchip" data-pref="千葉県">千葉県</button>
+            <button type="button" class="fchip" data-pref="東京都">東京都</button>
+            <button type="button" class="fchip" data-pref="神奈川県">神奈川県</button>
+            <button type="button" class="fchip" data-pref="新潟県">新潟県</button>
+            <button type="button" class="fchip" data-pref="富山県">富山県</button>
+            <button type="button" class="fchip" data-pref="石川県">石川県</button>
+            <button type="button" class="fchip" data-pref="福井県">福井県</button>
+            <button type="button" class="fchip" data-pref="山梨県">山梨県</button>
+            <button type="button" class="fchip" data-pref="長野県">長野県</button>
+            <button type="button" class="fchip" data-pref="岐阜県">岐阜県</button>
+            <button type="button" class="fchip" data-pref="静岡県">静岡県</button>
+            <button type="button" class="fchip" data-pref="愛知県">愛知県</button>
+            <button type="button" class="fchip" data-pref="三重県">三重県</button>
+            <button type="button" class="fchip" data-pref="滋賀県">滋賀県</button>
+            <button type="button" class="fchip" data-pref="京都府">京都府</button>
+            <button type="button" class="fchip" data-pref="大阪府">大阪府</button>
+            <button type="button" class="fchip" data-pref="兵庫県">兵庫県</button>
+            <button type="button" class="fchip" data-pref="奈良県">奈良県</button>
+            <button type="button" class="fchip" data-pref="和歌山県">和歌山県</button>
+            <button type="button" class="fchip" data-pref="鳥取県">鳥取県</button>
+            <button type="button" class="fchip" data-pref="島根県">島根県</button>
+            <button type="button" class="fchip" data-pref="岡山県">岡山県</button>
+            <button type="button" class="fchip" data-pref="広島県">広島県</button>
+            <button type="button" class="fchip" data-pref="山口県">山口県</button>
+            <button type="button" class="fchip" data-pref="徳島県">徳島県</button>
+            <button type="button" class="fchip" data-pref="香川県">香川県</button>
+            <button type="button" class="fchip" data-pref="愛媛県">愛媛県</button>
+            <button type="button" class="fchip" data-pref="高知県">高知県</button>
+            <button type="button" class="fchip" data-pref="福岡県">福岡県</button>
+            <button type="button" class="fchip" data-pref="佐賀県">佐賀県</button>
+            <button type="button" class="fchip" data-pref="長崎県">長崎県</button>
+            <button type="button" class="fchip" data-pref="熊本県">熊本県</button>
+            <button type="button" class="fchip" data-pref="大分県">大分県</button>
+            <button type="button" class="fchip" data-pref="宮崎県">宮崎県</button>
+            <button type="button" class="fchip" data-pref="鹿児島県">鹿児島県</button>
+            <button type="button" class="fchip" data-pref="沖縄県">沖縄県</button>
+          </div>
           <p class="search-meta" id="regionMeta" aria-live="polite"></p>
           <div class="member-grid" id="regionList"></div>
           <div class="empty hidden" id="regionNoResult">条件に合う会員が見つかりませんでした。</div>
@@ -2317,6 +2366,7 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
         /* ---------- 地域検索機能（2026-12-21追加。12月31日まで全員無料、以降は有料会員のみ） ---------- */
         var regionQuery = "";
         var regionFilter = "";
+        var regionPrefFilter = "";
         function regionExpiryDate(){
           var eff = new Date(2026, 11, 31);
           if(myPaidUntil){
@@ -2383,6 +2433,7 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
           var q = regionQuery.trim();
           var list = LISTED.filter(function(m){
             if(regionFilter && regionOf(m[7]) !== regionFilter) return false;
+            if(regionPrefFilter && m[7] !== regionPrefFilter) return false;
             if(q){
               var hay = [m[2], m[3], m[7], m[8], m[11], m[12], m[13], m[14]].join(" ");
               var vs = placeVariants(q);
@@ -2392,7 +2443,7 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
             return true;
           });
           var total = list.length;
-          var active = !!q || !!regionFilter;
+          var active = !!q || !!regionFilter || !!regionPrefFilter;
           $("regionMeta").innerHTML = active ? '全<b>' + total.toLocaleString("ja-JP") + '</b>名' : "都道府県や市区町村の名前を入力するか、地方を選んでください。";
           $("regionList").innerHTML = active ? list.slice(0, 100).map(memberCardHtml).join("") : "";
           $("regionNoResult").classList.toggle("hidden", !(active && total === 0));
@@ -2423,6 +2474,14 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
             var r = ch.getAttribute("data-region");
             regionFilter = (regionFilter === r) ? "" : r;
             document.querySelectorAll("#regionChips [data-region]").forEach(function(c){ c.classList.toggle("on", c.getAttribute("data-region") === regionFilter); });
+            renderRegion();
+          });
+        });
+        document.querySelectorAll("#regionPrefChips [data-pref]").forEach(function(ch){
+          ch.addEventListener("click", function(){
+            var p = ch.getAttribute("data-pref");
+            regionPrefFilter = (regionPrefFilter === p) ? "" : p;
+            document.querySelectorAll("#regionPrefChips [data-pref]").forEach(function(c){ c.classList.toggle("on", c.getAttribute("data-pref") === regionPrefFilter); });
             renderRegion();
           });
         });
