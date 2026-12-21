@@ -2337,12 +2337,27 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
           err.classList.add("hidden"); ok.classList.add("hidden");
           var nickname = $("editNickname").value.trim();
           if(!nickname){ showErr("ニックネーム（表示名）を入力してください。"); return; }
+          /* 本名・Gmailは登録情報（プロフィール／マスター）から自動で入れて必ず一緒に送る。
+             どちらか確認できない場合は、空欄のまま送らず送信を止めて案内を出す。 */
+          var mRec = myMasterRecord();
+          var realName = String(pick(myProfile, ["本名","氏名","お名前","フルネーム"]) || (mRec ? (mRec[2] || "") : "")).trim();
+          var gmail = String(pick(myProfile, ["Gmail","メールアドレス","メアド","email","Email"]) || "").trim();
+          if(!gmail){
+            try{
+              var savedLoginId = localStorage.getItem("mm_mate_id") || "";
+              if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(savedLoginId)) gmail = savedLoginId;
+            }catch(ignore){}
+          }
+          if(!realName){ showErr("登録情報の本名を確認できないため、送信できませんでした。お手数ですが、運営へご連絡ください。"); return; }
+          if(!gmail){ showErr("登録情報のメールアドレスを確認できないため、送信できませんでした。お手数ですが、運営へご連絡ください。"); return; }
           var line = $("editLine").value.trim();
           if(line && line.indexOf("line.me") === -1){ showErr("個人LINEのURL（line.meを含むURL）を入力してください。公式LINEの短縮リンク（lin.ee）は使えません。"); return; }
           var sns = [$("editSns1").value.trim(), $("editSns2").value.trim(), $("editSns3").value.trim(), $("editSns4").value.trim()].filter(Boolean);
           var payload = {
             "種別": "プロフィール変更",
             "参加ID": myId,
+            "本名": realName,
+            "Gmail": gmail,
             "表示名": nickname,
             "現在地": $("editLocation").value,
             "出身地": $("editHometown").value,
