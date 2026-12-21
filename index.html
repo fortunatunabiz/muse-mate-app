@@ -1897,7 +1897,8 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
           else hr.innerHTML = '<span class="avatar-fallback hd" aria-hidden="true">'+esc(name.charAt(0))+'</span>';
         }
         function applyProfile(p, id){
-          myProfile = p; myId = id;
+          var realId = String(pick(p, ["参加者ID","参加ID"]) || id);
+          myProfile = p; myId = realId;
           snsOptOn = String(pick(p, ["SNS要約"]) || "").trim() !== "含めない";
           bindPrivacySettings(); renderSnsOptToggle(); renderMmSettings();
           // 状況はマスター移行データを正とし、無ければ受け口のプロフィールを参照する
@@ -1918,7 +1919,7 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
           var ct = $("consentText");
           if(ct){
             if(!ct.getAttribute("data-template")) ct.setAttribute("data-template", ct.textContent);
-            ct.textContent = ct.getAttribute("data-template").replace(/（あなたの参加ID）/g, id);
+            ct.textContent = ct.getAttribute("data-template").replace(/（あなたの参加ID）/g, realId);
           }
         }
         var profileRefreshing = false;
