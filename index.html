@@ -1720,9 +1720,16 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
           }catch(ignore){}
           return false;
         }
+        var myHomeSet = false;
         function refreshInstallUi(){
-          $("installBtn").classList.remove("hidden");
-          $("installDone").classList.add("hidden");
+          if(myHomeSet){
+            $("installBtn").classList.add("hidden");
+            $("installGuide").classList.add("hidden");
+            $("installDone").classList.remove("hidden");
+          } else {
+            $("installBtn").classList.remove("hidden");
+            $("installDone").classList.add("hidden");
+          }
         }
         $("installBtn").addEventListener("click", function(){
           if(deferredPrompt){
@@ -1923,6 +1930,8 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
         function applyProfile(p, id){
           var realId = String(pick(p, ["参加者ID","参加ID"]) || id);
           myProfile = p; myId = realId;
+          myHomeSet = String(pick(p, ["Home"]) || "").trim() === "◯";
+          refreshInstallUi();
           snsOptOn = String(pick(p, ["SNS要約"]) || "").trim() !== "含めない";
           bindPrivacySettings(); renderSnsOptToggle(); renderMmSettings();
           // 状況はマスター移行データを正とし、無ければ受け口のプロフィールを参照する
