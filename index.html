@@ -206,9 +206,9 @@
         background:var(--surface); color:var(--text); font-size:14px;
       }
       .search-meta{ font-size:12px; color:var(--dim); margin:10px 2px 0; line-height:1.6; font-weight:500; }
-      .member-grid{ display:grid; grid-template-columns:1fr; gap:10px; margin-top:10px; }
-      @media (min-width:640px){ .member-grid{ grid-template-columns:1fr 1fr; } }
-      @media (min-width:1100px){ .member-grid{ grid-template-columns:1fr 1fr 1fr; } }
+      .member-grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:10px; margin-top:10px; }
+      @media (min-width:640px){ .member-grid{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); } }
+      @media (min-width:1100px){ .member-grid{ grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr); } }
       .pager{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 0; }
       .pager button{
         display:inline-flex; align-items:center; gap:4px; border-radius:999px; border:1px solid var(--border);
@@ -224,14 +224,14 @@
       /* ---------- member cards (Apomy 2 colour coding) ---------- */
       .mcard{
         position:relative; border:1px solid var(--border); border-radius:16px; padding:12px;
-        display:flex; flex-direction:column; gap:8px; width:100%; text-align:left;
-        background:var(--surface); color:var(--text);
+        display:flex; flex-direction:column; gap:8px; width:100%; min-width:0; overflow:hidden; overflow-wrap:anywhere;
+        text-align:left; background:var(--surface); color:var(--text);
       }
       .mcard.is-pink{ background:var(--pink-bg); color:var(--pink-text); }
       .mcard.is-blue{ background:var(--sky-bg); color:var(--sky-text); }
       .mcard.is-yellow{ background:var(--yellow-bg); color:var(--yellow-text); }
       .mcard.is-pres{ background:var(--navy); color:#f5eeda; border-color:var(--gold); }
-      .mcard .mhead{ display:flex; gap:12px; align-items:flex-start; width:100%; background:none; border:none; padding:0 84px 0 0; text-align:left; color:inherit; }
+      .mcard .mhead{ display:flex; gap:12px; align-items:flex-start; width:100%; min-width:0; background:none; border:none; padding:0 84px 0 0; text-align:left; color:inherit; }
       .avatar{ width:56px; height:56px; border-radius:50%; object-fit:cover; flex:0 0 auto; background:rgba(120,124,160,.2); }
       .avatar-fallback{
         width:56px; height:56px; border-radius:50%; flex:0 0 auto; display:flex; align-items:center; justify-content:center;
@@ -1346,13 +1346,17 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
         function computeFiltered(){
           var f = state.filters;
           var q = state.q.trim().toLowerCase();
+          /* 絞り込み・検索を使ったときは、帯（新着・社長・オンサロ・会員番号）の制限を外して全員から探す */
+          var searching = !!q || activeFilterCount() > 0;
           filtered = LISTED.filter(function(m){
-            if(!q && state.band==="new" && m[1]!==4) return false;
-            if(!q && state.band==="president" && !m[15]) return false;
-            if(!q && state.band==="salon" && !SALON_IDS[m[0]]) return false;
-            if(!q && state.band==="bands"){
-              var n = parseInt(m[0], 10);
-              if(!(n >= state.bandStart && n <= state.bandStart + 99)) return false;
+            if(!searching){
+              if(!q && state.band==="new" && m[1]!==4) return false;
+              if(!q && state.band==="president" && !m[15]) return false;
+              if(!q && state.band==="salon" && !SALON_IDS[m[0]]) return false;
+              if(!q && state.band==="bands"){
+                var n = parseInt(m[0], 10);
+                if(!(n >= state.bandStart && n <= state.bandStart + 99)) return false;
+              }
             }
             var isChecked = !!checkedSet[m[0]];
             if(!q && state.check==="checked" && !isChecked) return false;
