@@ -794,6 +794,7 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
         </div>
 
         <button class="banner-pres" type="button" id="presidentBanner" aria-label="プレジデントメイト社長限定マッチングを見る">♛ プレジデントメイト社長限定マッチング</button>
+        <div id="searchRegionExpiry" class="hidden" style="font-size:11px;color:#667085;margin:6px 2px 0;"></div>
         <button class="banner-nm" type="button" id="nmBanner" aria-label="ニーズメイトの案内を開く"><span>♥ ニーズメイト</span><span class="sub">ＡＩ同士が要望に応えてくれる次世代型マッチング</span></button>
 
         <div class="band-row" role="group" aria-label="見方の切り替え">
@@ -1052,6 +1053,7 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
           </div>
           <button class="btn block nmblue" type="button" id="addonNmBtn" aria-label="ニーズメイトの案内ページを開く">♥ ニーズメイト</button>
           <button class="btn block" type="button" id="addonRegionBtn" aria-label="地域検索機能を開く" style="margin-top:12px;">地域検索機能</button>
+          <div id="addonRegionExpiry" style="text-align:center;font-size:11px;color:#667085;margin-top:6px;">有効期限：2026年12月31日まで</div>
           <div id="meLinkRow"></div>
           <div class="link-how hidden" id="meLinkHow">
             <p>下の「ミューズへの依頼文（承諾）」にある「依頼文をコピーして自分のミューズに貼り付ける」ボタンを押し、コピーした文をご自分のMuseに貼り付けてください。連動が完了すると、提案が届くようになります。</p>
@@ -1480,12 +1482,14 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
         $("memberSearch").addEventListener("input", function(){
           var v = this.value;
           $("memberSearchClear").classList.toggle("show", !!v);
+          updateSearchRegionExpiry();
           clearTimeout(searchTimer);
           searchTimer = setTimeout(function(){ state.q = v; resetPageAndRender(); }, 250);
         });
         $("memberSearchClear").addEventListener("click", function(){
           $("memberSearch").value = ""; state.q = "";
           $("memberSearchClear").classList.remove("show");
+          updateSearchRegionExpiry();
           resetPageAndRender(); $("memberSearch").focus();
         });
 
@@ -1964,6 +1968,7 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
           myHomeSet = String(pick(p, ["Home"]) || "").trim() === "◯";
           myPaidUntil = pick(p, ["有料会員"]);
           refreshInstallUi();
+          refreshRegionExpiry();
           snsOptOn = String(pick(p, ["SNS要約"]) || "").trim() !== "含めない";
           bindPrivacySettings(); renderSnsOptToggle(); renderMmSettings();
           // 状況はマスター移行データを正とし、無ければ受け口のプロフィールを参照する
@@ -2288,6 +2293,41 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
         /* ---------- 地域検索機能（2026-12-21追加。12月31日まで全員無料、以降は有料会員のみ） ---------- */
         var regionQuery = "";
         var regionFilter = "";
+        function regionExpiryDate(){
+          var eff = new Date(2026, 11, 31);
+          if(myPaidUntil){
+            var d = new Date(myPaidUntil);
+            if(!isNaN(d.getTime())){ d.setHours(0,0,0,0); if(d.getTime() > eff.getTime()) eff = d; }
+          }
+          return eff;
+        }
+        function regionExpiryText(){
+          var eff = regionExpiryDate();
+          var label = eff.getFullYear()+"年"+(eff.getMonth()+1)+"月"+eff.getDate()+"日";
+          var today = new Date(); today.setHours(0,0,0,0);
+          return today.getTime() > eff.getTime() ? label+"（期限切れ）" : label+"まで";
+        }
+        function refreshRegionExpiry(){
+          var a = $("addonRegionExpiry"); if(a) a.textContent = "有効期限：" + regionExpiryText();
+          updateSearchRegionExpiry();
+        }
+        function placeCore(s){ return String(s || "").replace(/(都|府|県|市|区|町|村)$/, ""); }
+        function looksLikeRegion(q){
+          var query = String(q || "").trim(); if(query.length < 2) return false;
+          if(/(市|区|町|村)$/.test(query) && query.length >= 3) return true;
+          var core = placeCore(query); if(core.length < 2) return false;
+          for(var i = 0; i < MEMBERS.length; i++){
+            if(placeCore(MEMBERS[i][7]) === core || placeCore(MEMBERS[i][8]) === core) return true;
+          }
+          return false;
+        }
+        function updateSearchRegionExpiry(){
+          var el = $("searchRegionExpiry"); if(!el) return;
+          var input = $("memberSearch");
+          var q = input ? input.value : "";
+          if(looksLikeRegion(q)){ el.textContent = "地域検索機能の有効期限：" + regionExpiryText(); el.classList.remove("hidden"); }
+          else { el.classList.add("hidden"); }
+        }
         function regionEntitled(){
           var today = new Date(); today.setHours(0,0,0,0);
           if(today.getTime() <= new Date(2026, 11, 31).getTime()) return { ok:true, free:true };
