@@ -1012,6 +1012,7 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
             </form>
           </div>
           <button class="btn block nmblue" type="button" id="addonNmBtn" aria-label="ニーズメイトの案内ページを開く">♥ ニーズメイト</button>
+          <button class="banner-pres" type="button" id="addonPresBtn" aria-label="プレジデントメイト社長限定マッチングを見る" style="margin-top:10px;">♛ プレジデントメイト社長限定マッチング</button>
           <div id="meLinkRow"></div>
           <div class="link-how hidden" id="meLinkHow">
             <p>下の「ミューズへの依頼文（承諾）」にある「依頼文をコピーして自分のミューズに貼り付ける」ボタンを押し、コピーした文をご自分のMuseに貼り付けてください。連動が完了すると、提案が届くようになります。</p>
@@ -2211,6 +2212,14 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
         }
         $("guideBackBtn").addEventListener("click", function(){ showScreen(guideReturn); });
         $("addonNmBtn").addEventListener("click", function(){ openGuide("me"); });
+        $("addonPresBtn").addEventListener("click", function(){
+          state.band = "president";
+          document.querySelectorAll("[data-band]").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-band")==="president"); });
+          $("bandSelectWrap").classList.add("hidden");
+          showScreen("connect");
+          resetPageAndRender();
+          window.scrollTo(0, 0);
+        });
         $("meLinkHowGo").addEventListener("click", function(){
           var ct = $("consentText");
           if(ct) ct.scrollIntoView({ behavior:"smooth", block:"center" });
