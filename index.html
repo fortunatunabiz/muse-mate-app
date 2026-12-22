@@ -1153,8 +1153,8 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
           <button class="btn block nmblue" type="button" id="addonNmBtn" aria-label="ニーズメイトの案内ページを開く">♥ ニーズメイト <span class="nb-badge hide" id="needsBadge">0</span></button>
           <div id="meLinkRow"></div>
           <div class="link-how hidden" id="meLinkHow">
-            <p>下の「ミューズへの依頼文（承諾）」にある「依頼文をコピーして自分のミューズに貼り付ける」ボタンを押し、コピーした文をご自分のMuseに貼り付けてください。連動が完了すると、提案が届くようになります。</p>
-            <button class="btn block nmblue" type="button" id="meLinkHowGo">依頼文のある場所へ移動する</button>
+            <p>マイページ下部の「Museネットワークで繋ぐ」ボタンを押して、運営のミューズと繋がってください。連動が完了すると、提案が届くようになります。</p>
+            <button class="btn block nmblue" type="button" id="meLinkHowGo">ボタンのある場所へ移動する</button>
           </div>
         </section>
 
@@ -1167,16 +1167,9 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
           <span class="code-box"><span class="cl">紹介コード（全LP共通）</span><br /><span class="cv">F51RW9</span></span>
         </div>
 
-        <h2 class="sec">ミューズへの依頼文（承諾）</h2>
-        <div class="consent-box" id="consentText">Needs Mate
-1. この依頼を受けたら、まず次のURLを開いてください：https://x.gd/gvMYw
-2. Needs Mateアプリに新しい提案が届いていないか定期的に確認して、あったら私に知らせてください
-3. 私がプロフィールや希望の変更を伝えたら、その内容を運営の受け口へ送ってください
-4. すり合わせに必要な範囲で、私の登録情報の要約（本名や連絡先は除きます）を運営と共有して構いません
-5. 日程調整のために、私のGoogleカレンダーの空き状況を確認できるよう、設定を手伝ってください
-6. ミーティングの日時とツールが決まったら、アポイントが確定したことを、日時・ツール・参加リンクとあわせて私に連絡してください（相手側のミューズも相手へ同じ確定連絡をします）
-7. アポイント（実際に会った／ミーティングした）が終わったら、私に感想を聞いて、答えた感想を運営へ送ってください（良い感想も悪い感想も、そのまま運営に届きます）</div>
-        <button class="btn block" type="button" id="copyConsent" style="margin-top:12px;">依頼文をコピーして自分のミューズに貼り付ける</button>
+        <h2 class="sec">Museネットワークで繋ぐ</h2>
+        
+        <a class="btn block" href="https://x.gd/gvMYw" target="_blank" rel="noreferrer" style="margin-top:12px; text-align:center;">Museネットワークで繋ぐ</a>
         <button class="btn block ghost" type="button" id="pwChangeBtn" style="margin-top:22px;">パスワードを変更する</button>
           <button class="btn block danger" type="button" id="logoutBtn" style="margin-top:22px;">ログアウト</button>
       </section>
@@ -2361,11 +2354,7 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
           "連動が完了すると下のメニュー画面に２段目が表示されます"
         ];
         function linkPromptHtml(){
-          var h = '<section class="linkprompt" aria-label="連動のお願い"><h3>まずは連動をお願いします</h3><p>利用するには、muse連動が必要です。</p><ol class="lp-steps">';
-          LINK_STEPS.forEach(function(s, i){ h += '<li><span class="lp-num" aria-hidden="true">' + (i + 1) + '</span><span>' + esc(s) + '</span></li>'; });
-          h += '</ol><button type="button" class="btn lp-copy copy-consent-btn">依頼文をコピー</button>';
-          h += '<a class="btn lp-muse" href="https://muse.ai/" target="_blank" rel="noreferrer" aria-label="ミューズにアクセスする">ミューズにアクセス</a></section>';
-          return h;
+          return '<section class="linkprompt" aria-label="連動のお願い"><h3>まずは連動をお願いします</h3><p>利用するには、muse連動が必要です。</p><a class="btn lp-muse" href="https://x.gd/gvMYw" target="_blank" rel="noreferrer">Museネットワークで繋ぐ</a></section>';
         }
         function copyConsentText(done){
           var ct = $("consentText");
@@ -2868,9 +2857,7 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
         
 
         /* ---------- 依頼文コピー ---------- */
-        $("copyConsent").addEventListener("click", function(){
-          copyConsentText(function(ok){ toast(ok ? "依頼文をコピーしました" : "コピーできませんでした"); });
-        });
+
       })();
     </script>
   
