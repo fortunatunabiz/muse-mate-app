@@ -1409,6 +1409,12 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
           if(!slug) return "";
           return '<img src="https://www.16personalities.com/static/images/personality-types/avatars/'+slug+'.png" alt="'+k+'" loading="lazy" style="position:absolute; top:80px; right:10px; width:48px; height:auto; z-index:1; pointer-events:none;">';
         }
+        function mbtiCharOwnHtml(m){
+          var k = String((m && m[23]) || "").toUpperCase().slice(0,4);
+          var slug = MBTI_SLUG[k];
+          if(!slug) return "";
+          return '<img src="https://www.16personalities.com/static/images/personality-types/avatars/'+slug+'.png" alt="'+k+'" loading="lazy" style="position:absolute; top:10px; right:10px; width:52px; height:auto; z-index:1; pointer-events:none;">';
+        }
         function mbtiColor(t){
           var k = String(t || "").toUpperCase().slice(0,4);
           if(["INTJ","INTP","ENTJ","ENTP"].indexOf(k) >= 0) return "#88619a";
@@ -2093,7 +2099,8 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
           else if(cls === "is-yellow") style = "background:var(--yellow-bg); color:var(--yellow-text);";
           else if(cls === "is-pres") style = "background:var(--navy); color:#f5eeda; border:1px solid var(--gold);";
           else style = "background:var(--surface);";
-          var html = '<section class="owncard mcard '+cls+'" style="'+style+'" aria-label="自分のプロフィール">';
+          var html = '<section class="owncard mcard '+cls+'" style="'+style+' position:relative;" aria-label="自分のプロフィール">';
+          if(m) html += mbtiCharOwnHtml(m);
           html += '<div style="display:flex; gap:8px; align-items:center;">';
           html += m ? avatarHtml(m, "sm") : '<span class="avatar-fallback sm" aria-hidden="true">'+esc(name.charAt(0))+'</span>';
           html += '<div style="min-width:0;"><p style="margin:0; font-weight:900; font-size:16px; line-height:1.35;">'+esc(name)+'</p>';
