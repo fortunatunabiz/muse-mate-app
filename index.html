@@ -190,6 +190,11 @@
         background:var(--surface); color:var(--accent); border:1px solid var(--accent); display:flex; flex-direction:column; align-items:flex-start; gap:2px; margin-top:8px;
       }
       .banner-nm .sub{ font-size:12px; font-weight:700; color:var(--dim); white-space:nowrap; }
+      .nm-row{ display:flex; gap:8px; align-items:stretch; margin-top:8px; }
+      .nm-row .banner-nm{ flex:2 1 0; margin-top:0; min-width:0; }
+      .nm-row .banner-nm .sub{ white-space:normal; }
+      .shorts-link{ flex:1 1 0; display:flex; align-items:center; justify-content:center; border-radius:16px; border:1px solid var(--border); background:var(--surface); }
+      .shorts-link svg{ width:44px; height:44px; }
       .band-row{ display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-top:12px; }
       .band-row.bands1{ flex-wrap:nowrap; gap:4px; }
       .band-row.bands1 .fchip{ padding:4px 7px; font-size:11px; white-space:nowrap; }
@@ -811,7 +816,7 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
         <button class="banner-pres" type="button" id="presidentBanner" aria-label="プレジデントメイト社長限定マッチングを見る">♛ プレジデントメイト社長限定マッチング</button>
         <div id="searchRegionExpiry" class="hidden" style="font-size:15px;font-weight:700;color:#15803d;background:#f0fdf4;border:2px solid #16a34a;border-radius:12px;padding:10px 12px;text-align:center;margin:10px 0 0;"></div>
         <div id="searchRegionGate" class="hidden"></div>
-        <button class="banner-nm" type="button" id="nmBanner" aria-label="ニーズメイトの案内を開く"><span>♥ ニーズメイト</span><span class="sub">ＡＩ同士が要望に応えてくれる次世代型マッチング</span></button>
+        <div class="nm-row"><button class="banner-nm" type="button" id="nmBanner" aria-label="ニーズメイトの案内を開く"><span>♥ ニーズメイト</span><span class="sub">Muse同士が会話してマッチできる次世代型</span></button><a class="shorts-link" href="https://youtube.com/shorts/CB2UbONjnes" target="_blank" rel="noreferrer" aria-label="ニーズメイト紹介動画（YouTubeショート）"><svg viewBox="0 0 24 24" fill="#FF0033" aria-hidden="true"><path d="m18.931 9.99-1.441-.601 1.717-.913a4.48 4.48 0 0 0 1.874-6.078 4.506 4.506 0 0 0-6.09-1.874L4.792 5.929a4.504 4.504 0 0 0-2.402 4.193 4.521 4.521 0 0 0 2.666 3.904c.036.012 1.442.6 1.442.6l-1.706.901a4.51 4.51 0 0 0-2.369 3.967A4.528 4.528 0 0 0 6.93 24c.725 0 1.437-.174 2.08-.508l10.21-5.406a4.494 4.494 0 0 0 2.39-4.192 4.525 4.525 0 0 0-2.678-3.904ZM9.597 15.19V8.824l6.007 3.184z"/></svg></a></div>
 
         <div class="band-row bands1" role="group" aria-label="見方の切り替え">
           <button type="button" class="fchip on" data-band="new">新着（30日以内）</button>
