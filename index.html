@@ -1151,10 +1151,6 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
           </div>
           <button class="btn block nmblue" type="button" id="addonNmBtn" aria-label="ニーズメイトの案内ページを開く">♥ ニーズメイト <span class="nb-badge hide" id="needsBadge">0</span></button>
           <div id="meLinkRow"></div>
-          <div class="link-how hidden" id="meLinkHow">
-            <p>マイページ下部の「Museネットワークで繋ぐ」ボタンを押して、運営のミューズと繋がってください。連動が完了すると、提案が届くようになります。</p>
-            <button class="btn block nmblue" type="button" id="meLinkHowGo">ボタンのある場所へ移動する</button>
-          </div>
         </section>
 
         
@@ -1166,9 +1162,6 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
           <span class="code-box"><span class="cl">紹介コード（全LP共通）</span><br /><span class="cv">F51RW9</span></span>
         </div>
 
-        <h2 class="sec">Museネットワークで繋ぐ</h2>
-        
-        <a class="btn block" href="https://x.gd/gvMYw" target="_blank" rel="noreferrer" style="margin-top:12px; text-align:center;">Museネットワークで繋ぐ</a>
         <button class="btn block ghost" type="button" id="pwChangeBtn" style="margin-top:22px;">パスワードを変更する</button>
           <button class="btn block danger" type="button" id="logoutBtn" style="margin-top:22px;">ログアウト</button>
       </section>
@@ -1432,7 +1425,7 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
 
         /* ---------- URLエラー（運営へ報告・紫表示） ---------- */
         var URLERR_IDS = {"10081":1,"10107":1,"10128":1,"10210":1,"10211":1,"10218":1,"10229":1,"10270":1,"10278":1,"10280":1,"10281":1,"10304":1,"10324":1,"10331":1,"10339":1,"10347":1,"10367":1,"10378":1,"10424":1,"10429":1,"10432":1,"10441":1,"10495":1,"10496":1,"10514":1,"10543":1,"10612":1,"10629":1,"10633":1,"10639":1,"10661":1,"10674":1,"10679":1,"10695":1,"10740":1,"10743":1,"10761":1,"10793":1,"10800":1,"10813":1,"10838":1,"10882":1,"10891":1,"11026":1,"11093":1,"11101":1,"11202":1,"11236":1,"11329":1,"11333":1,"11342":1,"11360":1,"11576":1,"11597":1,"11625":1,"11631":1,"11689":1,"11701":1,"11713":1,"11735":1,"11744":1,"11755":1,"11775":1,"11825":1,"11880":1,"12742":1,"13231":1,"13538":1,"13599":1,"13609":1,"13627":1,"13647":1,"14045":1,"14170":1,"14412":1,"14447":1};
-        var REGION_LIMIT_IDS = {"10001":1};
+        var REGION_LIMIT_IDS = {};
         var urlErrSet = {};
         (function(){
           Object.keys(URLERR_IDS || {}).forEach(function(k){ urlErrSet[k] = true; });
@@ -1820,7 +1813,7 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
           /* アポミー2のホーム統計（現在の登録人数／昨日の新規参加者／社長マーク承認者／直近30日の新規登録）。
              日別登録数は参加者マスター登録日時の集計（2026-12-20時点）から日付で算出する。 */
           var REG_COUNTS = {"2026-07-01":2310,"2026-07-06":6,"2026-07-07":4,"2026-07-08":11,"2026-07-09":7,"2026-07-10":15,"2026-07-11":5,"2026-07-12":8,"2026-07-13":17,"2026-07-14":7,"2026-07-15":3,"2026-07-16":7,"2026-07-17":6,"2026-07-18":8,"2026-07-19":6,"2026-07-20":2,"2026-07-29":3,"2026-07-30":5,"2026-07-31":4,"2026-08-01":2,"2026-08-02":2,"2026-08-03":4,"2026-08-04":1,"2026-08-05":45,"2026-08-06":15,"2026-08-07":14,"2026-08-08":25,"2026-08-09":16,"2026-08-10":11,"2026-08-11":9,"2026-08-12":10,"2026-08-13":16,"2026-08-14":10,"2026-08-15":10,"2026-08-16":7,"2026-08-17":9,"2026-08-18":7,"2026-08-19":11,"2026-08-20":4,"2026-08-21":6,"2026-08-22":5,"2026-08-23":7,"2026-08-24":9,"2026-08-25":8,"2026-08-26":4,"2026-08-27":3,"2026-08-28":3,"2026-08-29":3,"2026-08-30":4,"2026-08-31":10,"2026-09-01":9,"2026-09-02":11,"2026-09-03":10,"2026-09-04":12,"2026-09-05":11,"2026-09-06":2,"2026-09-07":10,"2026-09-08":10,"2026-09-09":7,"2026-09-10":3,"2026-09-11":6,"2026-09-12":12,"2026-09-13":13,"2026-09-14":18,"2026-09-15":21,"2026-09-16":28,"2026-09-17":23,"2026-09-18":42,"2026-09-19":39,"2026-09-20":13,"2026-09-21":21,"2026-09-22":22,"2026-09-23":22,"2026-09-24":13,"2026-09-25":15,"2026-09-26":12,"2026-09-27":10,"2026-09-28":2,"2026-09-29":11,"2026-09-30":10,"2026-10-01":6,"2026-10-02":7,"2026-10-03":7,"2026-10-04":14,"2026-10-05":9,"2026-10-06":13,"2026-10-07":7,"2026-10-08":13,"2026-10-09":9,"2026-10-10":5,"2026-10-11":9,"2026-10-12":6,"2026-10-13":10,"2026-10-14":9,"2026-10-15":7,"2026-10-16":6,"2026-10-17":12,"2026-10-18":5,"2026-10-19":4,"2026-10-20":9,"2026-10-21":5,"2026-10-22":4,"2026-10-23":1,"2026-10-24":7,"2026-10-25":4,"2026-10-26":4,"2026-10-27":3,"2026-10-28":2,"2026-10-29":4,"2026-10-30":7,"2026-11-01":2,"2026-11-02":1,"2026-11-03":7,"2026-11-04":5,"2026-11-05":7,"2026-11-06":3,"2026-11-07":6,"2026-11-08":4,"2026-11-09":8,"2026-11-10":3,"2026-11-11":3,"2026-11-12":3,"2026-11-13":2,"2026-11-14":4,"2026-11-15":3,"2026-11-16":6,"2026-11-17":7,"2026-11-18":9,"2026-11-19":5,"2026-11-20":5,"2026-11-21":8,"2026-11-22":2,"2026-11-23":8,"2026-11-24":2,"2026-11-25":7,"2026-11-26":3,"2026-11-27":6,"2026-11-28":4,"2026-11-29":1,"2026-11-30":6,"2026-12-01":33,"2026-12-02":16,"2026-12-03":9,"2026-12-04":10,"2026-12-05":6,"2026-12-06":6,"2026-12-07":4,"2026-12-08":5,"2026-12-09":9,"2026-12-10":9,"2026-12-11":2,"2026-12-12":3,"2026-12-13":1,"2026-12-14":2,"2026-12-15":5,"2026-12-16":6,"2026-12-17":9,"2026-12-18":3,"2026-12-19":1,"2026-12-20":2,"2026-12-21":0};
-          var LOGIN_COUNTS = {"2026-12-21":35,"2026-12-22":175};
+          var LOGIN_COUNTS = {"2026-12-21":35,"2026-12-22":181};
           var PRESIDENT_COUNT = 134;
           function dstr(d){ return d.getFullYear() + "-" + ("0"+(d.getMonth()+1)).slice(-2) + "-" + ("0"+d.getDate()).slice(-2); }
           function cnt(d){ return REG_COUNTS[dstr(d)] || 0; }
@@ -2353,7 +2346,7 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
           "連動が完了すると下のメニュー画面に２段目が表示されます"
         ];
         function linkPromptHtml(){
-          return '<section class="linkprompt" aria-label="連動のお願い"><h3>「Museネットワーク」の設定をお願いします</h3><p>会話するMuseの主は「上田雄大」です。</p><a class="btn lp-muse" href="https://x.gd/gvMYw" target="_blank" rel="noreferrer">Museネットワークで繋ぐ</a></section>';
+          return '<section class="linkprompt" aria-label="連動のお願い"><h3>「Museネットワーク」の設定をお願いします</h3><p>会話するMuseの主は「上田雄大」です。</p><a class="btn lp-muse" href="https://x.gd/gvMYw" target="_blank" rel="noreferrer">Museネットワークで繋ぐ</a><div style="margin-top:14px; text-align:center;"><iframe src="https://www.youtube.com/embed/CB2UbONjnes" title="ニーズメイト紹介" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0; border-radius:12px; width:100%; max-width:270px; aspect-ratio:9/16;"></iframe></div></section>';
         }
         function copyConsentText(done){
           var ct = $("consentText");
@@ -2389,9 +2382,7 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
               row.innerHTML = '<div class="rowline" style="border-bottom:none; padding-bottom:2px;"><span class="k">連動済みです</span><span class="v" style="color:#16a34a; font-weight:700;">muse連動が完了しています</span></div>';
               var how = $("meLinkHow"); if(how) how.classList.add("hidden");
             } else {
-              row.innerHTML = '<div class="rowline" style="border-bottom:none; padding-bottom:2px;"><span class="k">連動して下さい</span><button type="button" class="btn nmblue" id="meLinkHowBtn" style="min-height:36px; padding:6px 18px; font-size:14px;">連動方法</button></div>';
-              var b = $("meLinkHowBtn");
-              if(b) b.addEventListener("click", function(){ $("meLinkHow").classList.toggle("hidden"); });
+              row.innerHTML = '';
             }
           }
           var gl = $("guideLinked"); if(gl) gl.classList.toggle("hidden", !linked);
@@ -2421,10 +2412,6 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
           showScreen("connect");
           resetPageAndRender();
           window.scrollTo(0, 0);
-        });
-        $("meLinkHowGo").addEventListener("click", function(){
-          var ct = $("consentText");
-          if(ct) ct.scrollIntoView({ behavior:"smooth", block:"center" });
         });
 
         /* ---------- 地域検索機能（2026-12-21追加。12月31日まで全員無料、以降は有料会員のみ） ---------- */
