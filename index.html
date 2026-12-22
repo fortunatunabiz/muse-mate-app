@@ -1395,6 +1395,13 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
         var SALON_IDS = {};
         ["10026","10471","10796","10797","11196","11300","11502","11825","11826","11950","11954","11970","11986","11996","12311","12414","12529","12545","12623","12634","13024","13847","14220","14464"].forEach(function(id){ SALON_IDS[id] = true; });
         function isSalon(m){ return !!(m && SALON_IDS[m[0]]); }
+        var MBTI_SLUG = {INTJ:"intj-architect",INTP:"intp-logician",ENTJ:"entj-commander",ENTP:"entp-debater",INFJ:"infj-advocate",INFP:"infp-mediator",ENFJ:"enfj-protagonist",ENFP:"enfp-campaigner",ISTJ:"istj-logistician",ISFJ:"isfj-defender",ESTJ:"estj-executive",ESFJ:"esfj-consul",ISTP:"istp-virtuoso",ISFP:"isfp-adventurer",ESTP:"estp-entrepreneur",ESFP:"esfp-entertainer"};
+        function mbtiCharHtml(m){
+          var k = String((m && m[23]) || "").toUpperCase().slice(0,4);
+          var slug = MBTI_SLUG[k];
+          if(!slug) return "";
+          return '<img src="https://www.16personalities.com/static/images/personality-types/avatars/'+slug+'.png" alt="'+k+'" loading="lazy" style="width:54px; height:auto; margin-top:2px;">';
+        }
         function mbtiColor(t){
           var k = String(t || "").toUpperCase().slice(0,4);
           if(["INTJ","INTP","ENTJ","ENTP"].indexOf(k) >= 0) return "#88619a";
@@ -1777,7 +1784,7 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
           sheet.style.color = cls === "is-pink" ? "var(--pink-text)" : cls === "is-blue" ? "var(--sky-text)" : cls === "is-yellow" ? "var(--yellow-text)" : cls === "is-pres" ? "#f5eeda" : "";
           sheet.style.border = cls === "is-pres" ? "1px solid var(--gold)" : "";
           var html = '<button type="button" class="closebtn" id="detailClose" aria-label="プロフィールを閉じる">✕</button>';
-          html += '<div style="position:absolute; right:56px; top:12px; display:flex; flex-direction:column; gap:6px; align-items:flex-end;">' + checkBtnHtml(m) + urlErrBtnHtml(m, true) + '</div>';
+          html += '<div style="position:absolute; right:56px; top:12px; display:flex; flex-direction:column; gap:6px; align-items:flex-end;">' + checkBtnHtml(m) + urlErrBtnHtml(m, true) + mbtiCharHtml(m) + '</div>';
           html += '<div style="display:flex; gap:12px; align-items:center; padding-right:120px;">' + avatarHtml(m, "big");
           html += '<div style="min-width:0;"><div class="mname" style="font-size:20px;">'+esc(name)+'</div>';
           html += '<div class="mmeta">会員No.'+esc(m[0])+'</div>';
