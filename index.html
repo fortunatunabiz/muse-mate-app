@@ -734,7 +734,7 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
                 <textarea id="joinNotWant" rows="3" required></textarea>
               </div>
               <div class="field">
-                <label for="joinLine">個人LINEのURL（必須・line.me）</label>
+                <label for="joinLine">個人LINEのQRコードのURL（必須・LINE IDは使えません）</label>
                 <input id="joinLine" type="url" inputmode="url" placeholder="https://line.me/ti/p/…" required />
                 <p class="note">公式LINEの短縮リンク（lin.ee）は使えません</p>
                 <p class="note">ライン交換時の自身のQRコード表示画面の左下のコピーです</p>
@@ -2288,7 +2288,7 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
           var vals = [v.realName, v.nickname, v.email, v.gender, v.age, v.location, v.hometown, v.industry, v.occupation, v.intro, v.want, v.notWant, v.lineUrl];
           if(vals.some(function(x){ return !x; })){ showJoinErr("すべての項目を入力してください（全て必須です）。"); return; }
           if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){ showJoinErr("メールアドレスの形式で入力してください。"); return; }
-          if(v.lineUrl.indexOf("line.me") === -1){ showJoinErr("個人LINEのリンク（line.meを含むURL）を入力してください。公式LINEの短縮リンク（lin.ee）は使えません。"); return; }
+          if(!/^https?:\/\/line\.me\/ti\/p\//i.test(v.lineUrl)){ showJoinErr("個人LINEのQRコードのURL（https://line.me/ti/p/〜）を入力してください。LINE IDや公式LINEの短縮リンク（lin.ee）は使えません。"); return; }
           /* 受け口は参加者マスターの見出し名でキーを対応付ける（現行の登録フォームと同じ送信形式）。
              地方（エリア）は現在地の都道府県から運営側で振り分けるため送らない。 */
           var payload = {
@@ -2770,7 +2770,7 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
           if(!realName){ showErr("登録情報の本名を確認できないため、送信できませんでした。お手数ですが、運営へご連絡ください。"); return; }
           if(!gmail){ showErr("登録情報のメールアドレスを確認できないため、送信できませんでした。お手数ですが、運営へご連絡ください。"); return; }
           var line = $("editLine").value.trim();
-          if(line && line.indexOf("line.me") === -1){ showErr("個人LINEのURL（line.meを含むURL）を入力してください。公式LINEの短縮リンク（lin.ee）は使えません。"); return; }
+          if(line && !/^https?:\/\/line\.me\/ti\/p\//i.test(line)){ showErr("個人LINEのQRコードのURL（https://line.me/ti/p/〜）を入力してください。LINE IDや公式LINEの短縮リンク（lin.ee）は使えません。"); return; }
           var sns = [$("editSns1").value.trim(), $("editSns2").value.trim(), $("editSns3").value.trim(), $("editSns4").value.trim()].filter(Boolean);
           var payload = {
             "種別": "プロフィール変更",
