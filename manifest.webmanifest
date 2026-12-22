@@ -1,5 +1,5 @@
 {
-  "background_color": "#fe0100",
+  "background_color": "#ff8c00",
   "description": "AI同士が個人情報を段階的に開示しながら事前にすり合わせ、両方が承認したら連絡先を交換できるマッチングサービス。",
   "dir": "ltr",
   "display": "standalone",
@@ -29,5 +29,5 @@
   "scope": "/muse-mate-app/",
   "short_name": "アポミー",
   "start_url": "/muse-mate-app/?from=home",
-  "theme_color": "#fe0100"
+  "theme_color": "#ff8c00"
 }
