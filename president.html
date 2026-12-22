@@ -96,10 +96,17 @@
 </div>
 
 <div class="cta">
-  <a class="btn btn-gold" href="https://fortunatunabiz.github.io/muse-mate-app/?openExternalBrowser=1">アポミーを開く</a>
-  <a class="btn btn-line" href="https://lin.ee/CgkOChp">公式LINEで問い合わせる</a>
+  <a class="btn btn-gold" id="joinBtn" href="https://lin.ee/CgkOChp">公式ラインから参加する</a>
   <p class="note">アポミーは日本最速ダイレクトビジネスマッチングサービスです。</p>
 </div>
+<script>
+(function(){
+  try{
+    var u = new URLSearchParams(location.search).get("u");
+    if(u && /^https?:\/\//.test(u)) document.getElementById("joinBtn").href = u;
+  }catch(e){}
+})();
+</script>
 
 <footer>アポイントメイト運営</footer>
 
