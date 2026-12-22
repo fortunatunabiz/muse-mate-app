@@ -1122,7 +1122,6 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
               <label for="editSns4">その他のSNS 4</label>
               <input id="editSns4" type="url" inputmode="url" />
             </div>
-            <label class="publish-check"><input type="checkbox" id="editPublished" checked /> 一覧に掲載する（オフにすると掲載停止）</label>
             <div class="alert-box hidden" id="editError" role="alert"></div>
             <div class="ok-box hidden" id="editOk" role="status"></div>
             <button class="btn block" type="submit" id="editSaveBtn">プロフィールを保存する</button>
@@ -2765,7 +2764,7 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
             "タグ": editTags.concat(legacyTags).join("、"),
             "LINE URL": line,
             "その他のSNS": sns.join("\n"),
-            "掲載": $("editPublished").checked ? "掲載する" : "掲載停止"
+            "掲載": "掲載する"
           };
           if(editPhotoData) payload["写真"] = editPhotoData;
           var btn = $("editSaveBtn");
