@@ -3426,6 +3426,28 @@ proposals.forEach(function(p){if(p.plusCount)plusCounts[p.id]=p.plusCount;if(p.p
             else pb.classList.add("hidden");
           }
           refreshRefCode();
+          var sl = document.querySelector(".shorts-link");
+          if(sl){
+            var linked = false;
+            if(myId && typeof REF_CODE_MAP !== "undefined" && REF_CODE_MAP && REF_CODE_MAP[myId]) linked = true;
+            if(!linked && myId && typeof REF_POP_EPOCH !== "undefined" && REF_POP_EPOCH && REF_POP_EPOCH[myId]) linked = true;
+            if(linked){
+              if(!sl.getAttribute("data-orig")) sl.setAttribute("data-orig", sl.innerHTML);
+              sl.innerHTML = "ニーズメイト動画";
+              sl.style.background = "#1f6fd6";
+              sl.style.color = "#ffffff";
+              sl.style.fontWeight = "800";
+              sl.style.fontSize = "13px";
+              sl.style.border = "1px solid #1f6fd6";
+              sl.style.textDecoration = "none";
+              sl.style.textAlign = "center";
+              sl.style.padding = "0 6px";
+            } else if(sl.getAttribute("data-orig")){
+              sl.innerHTML = sl.getAttribute("data-orig");
+              sl.removeAttribute("data-orig");
+              sl.style.background = ""; sl.style.color = ""; sl.style.border = ""; sl.style.padding = "";
+            }
+          }
         }
         var refTimerId = null;
         function refStartAt(){
