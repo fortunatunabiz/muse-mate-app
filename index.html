@@ -2392,7 +2392,21 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
           "連動が完了すると下のメニュー画面に２段目が表示されます"
         ];
         function linkPromptHtml(){
-          return '<section class="linkprompt" aria-label="連動のお願い"><h3>「Museネットワーク」の設定をお願いします</h3><p>会話するMuseの主は「上田雄大」です。</p><a class="btn lp-muse" href="https://muse.ai/peer/accept?pv=Q5qeHQG0MqssllG0DfveARb3nA7uEhzL1AMsv5J_2nyITYc_RcUf15N_fObNsVpVMPTE94qHyPCGn_2o9n94cnNmPljq1ZAa9SzMi5i1RUd8zfolwwqN6JHJ-zABQ7hdlDRejzy4-Yei3STy1LC3aF1eF6puJodY4S1qC9Nr8cwa7hwby-QPuNkF6olDjV_QLac53yDtQRIEvA#pc1.Cp8CCAEQuruZhcPo8gQaENbNSpyyakuXom1jjr-WnD4iEJGSkbGGh0gUrZsIBUFMIVQqIOmB1uDSw0JSXHeQX2RLcbYg0ZPz3SagZqRivJKvxUnHMMWrzOupNDjwrP6LrDRCIIk3JxPIzFnShQ3TK_BBB7-nBBrzSqkN4hvll1XMraH0ShB_0h-Vsa9k5B1FgrXOYczbUiAI40H_lrVi0kIuko-YI8eP04W2VZroMDDe7UoQ5fic5VpcChPkuIrnlLAg5LiK55Sw6ZuE5aSnEgzjgqLjg53kuozpg44iNwogSnZhJdLinbnneqMfIfu5QOcEb5Af5D5WWzkaROfgAGQSCmltYWdlL2pwZWcYkhoggAEogAFiCnJlc3RyaWN0ZWQSQE5yPn16i4Ih8gVuFImNTKGiR7nJYOAU59TnsT4Wuea4m8P3t3nZ6Bb7G_jfOkYr2VZFzRoc82karscSS-1Hdgo" target="_blank" rel="noreferrer">Museネットワークで繋ぐ</a><div style="margin-top:14px; text-align:center;"><iframe src="https://www.youtube.com/embed/CB2UbONjnes" title="ニーズメイト紹介" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0; border-radius:12px; width:100%; max-width:270px; aspect-ratio:9/16;"></iframe></div></section>';
+          return '<section class="linkprompt" aria-label="連動のお願い"><h3>「Museネットワーク」の設定をお願いします</h3><p>会話するMuseの主は「上田雄大」です。</p><p>下のボタンで招待リンクをコピーして、あなたのMuseのチャット欄に貼り付けて送信してください。</p><button type="button" class="btn lp-muse" onclick="copyInviteLink(this)">招待リンクをコピー</button><div style="margin-top:14px; text-align:center;"><iframe src="https://www.youtube.com/embed/CB2UbONjnes" title="ニーズメイト紹介" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0; border-radius:12px; width:100%; max-width:270px; aspect-ratio:9/16;"></iframe></div></section>';
+        }
+        function copyInviteLink(btn){
+          var u = "https://muse.ai/peer/accept#pc1.Cp8CCAEQ2qn8mNbFtwMaEH-7B9vUvUANlrlE2fIBGEEiEFaz6YO6nUr5ji31RNVr2Y4qIOmB1uDSw0JSXHeQX2RLcbYg0ZPz3SagZqRivJKvxUnHMMOOJjouqNDiYjcCrrDRCINwwt2iVfWf21-JMmPlgDapF16K2hBCSEh-AginxHUjBShDbDq-N2n1YUs95D0THFdHTUiDqKI01G3Oainm0Y66R1HfqaazKPTmGKEN1gBIqjbGtYFpcChPkuIrnlLAg5LiK55Sw6ZuE5aSnEgzjgqLjg53kuozpg44iNwogSnZhJdLinbnneqMfIfu5QOcEb5Af5D5WWzkaROfgAGQSCmltYWdlL2pwZWcYkhoggAEogAFiCnJlc3RyaWN0ZWQSQO_rSnUjX9SNEt92mQLlxlgcG3j3pvmOx1q_vISfWaD59cOH-Lxfc_RNEx3K2L_iBrF3bbIjaPEaQTC08MIIcwU";
+          function done(){ if(btn){ var t = btn.textContent; btn.textContent = "コピーしました"; setTimeout(function(){ btn.textContent = t; }, 2500); } }
+          function fallback(){
+            try{
+              var ta = document.createElement("textarea");
+              ta.value = u; ta.style.position = "fixed"; ta.style.opacity = "0";
+              document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); done();
+            }catch(e){ if(btn){ btn.textContent = "コピーできませんでした"; } }
+          }
+          if(navigator.clipboard && navigator.clipboard.writeText){
+            navigator.clipboard.writeText(u).then(done).catch(fallback);
+          } else { fallback(); }
         }
         function copyConsentText(done){
           var ct = $("consentText");
