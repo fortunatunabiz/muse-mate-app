@@ -797,8 +797,8 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
         <h2 class="sec">トピック</h2>
         <div class="topic-list" id="homeTopics"></div>
          <div id="lpCopyBlock" class="hidden">
-          <button class="home-lp" type="button" id="lpCopyBtn" style="background:#ec4899;"></button>
-          <button class="home-lp hidden" type="button" id="nizuLpCopyBtn" style="background:#2563eb; margin-top:10px;"></button>
+          <button class="home-lp" type="button" id="lpCopyBtn" style="background:#ec4899;">アポミー専用LPをコピー</button>
+          <button class="home-lp hidden" type="button" id="nizuLpCopyBtn" style="background:#2563eb; margin-top:10px;">ニーズメイト専用LPをコピー</button>
           <p class="small" style="text-align:center; margin:8px 0 0; line-height:1.5;">※紹介ＬＰ経由で参加して頂けると紹介ペイペイ対象となります</p>
           <p class="small" style="text-align:center; margin:1px 0 0; font-weight:700; line-height:1.5;">※言葉で伝えなくても送るだけ　※SNS発信も可能</p>
         </div>
@@ -3517,7 +3517,7 @@ proposals.forEach(function(p){if(p.plusCount)plusCounts[p.id]=p.plusCount;if(p.p
           if(nb){ nb.classList.add("has-lp"); }
           var myName = "";
           if(myProfCache) myName = myProfCache["本名"] || myProfCache["表示名"] || "";
-          if(!myName && !rec && !nrec) fetchMyProfile();
+          if(!myName && (!rec || !nrec)) fetchMyProfile();
           if(btn){
             if(rec) btn.textContent = rec[0] + "さんのアポミー専用LPをコピー";
             else if(myName) btn.textContent = myName + "さんのアポミー専用LPをコピー";
