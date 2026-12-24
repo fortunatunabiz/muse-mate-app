@@ -399,6 +399,10 @@
       @media (prefers-color-scheme: dark){ .linkprompt{ background:#0b2f47; color:#d6e9ff; } }
       .linkprompt h3{ font-size:20px; font-weight:900; margin:0; }
       .linkprompt p{ margin:0; font-size:14px; line-height:1.8; }
+      .lp-step{ display:flex; flex-direction:column; gap:8px; }
+      .lp-step-text{ font-size:17px !important; font-weight:700; }
+      .lp-step-img{ width:100%; max-width:340px; margin:0 auto; display:block; border-radius:12px; }
+      .lp-line-btn{ background:#06c755; color:#fff; text-align:center; text-decoration:none; }
       .lp-steps{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; }
       .lp-steps li{ display:flex; align-items:flex-start; gap:12px; font-size:14px; line-height:1.7; }
       .lp-num{
@@ -2386,13 +2390,14 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
            連動方法・連動のお願いページを出す。 */
         function isLinkedStatus(){ return myStatus === "連動"; }
         var LINK_STEPS = [
-          "メタ社「muse」をスマホにインストールして下さい",
-          "下のボタンから依頼文をコピーして下さい",
-          "自身のmuseのチャット欄に貼り付けて送信して下さい",
+          "メタ社「Muse」をスマホにインストールして下さい",
+          "あなたのMuseで「Museネットワーク」を押して、あなたのリンクを表示して下さい",
+          "リンクをコピーして下さい",
+          "アポイントメイト公式LINEに、コピーしたリンクを送って下さい",
           "連動が完了すると下のメニュー画面に２段目が表示されます"
         ];
         function linkPromptHtml(){
-          return '<section class="linkprompt" aria-label="連動のお願い"><h3>「Museネットワーク」の設定をお願いします</h3><p>会話するMuseの主は「上田雄大」です。</p><p>下のボタンで招待リンクをコピーして、あなたのMuseのチャット欄に貼り付けて送信してください。</p><button type="button" class="btn lp-muse lp-copy-btn">招待リンクをコピー</button><div style="margin-top:14px; text-align:center;"><iframe src="https://www.youtube.com/embed/CB2UbONjnes" title="ニーズメイト紹介" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0; border-radius:12px; width:100%; max-width:270px; aspect-ratio:9/16;"></iframe></div></section>';
+          return '<section class="linkprompt" aria-label="連動のお願い"><h3>「Museネットワーク」の設定をお願いします</h3><p>あなたのMuseと、上田雄大のMuseをつなぐ設定です。下の3つの手順でできます。</p><div class="lp-step"><p class="lp-step-text">手順1：あなたのMuseで「Museネットワーク」を押して、あなたのリンクを表示してください。</p><img class="lp-step-img" src="guide-step1.png" alt="手順1：Museネットワークを押す図"></div><div class="lp-step"><p class="lp-step-text">手順2：リンクをコピーしてください。</p><img class="lp-step-img" src="guide-step2.png" alt="手順2：リンクをコピーする図"></div><div class="lp-step"><p class="lp-step-text">手順3：アポイントメイトの公式LINEに、コピーしたリンクを送ってください。</p><img class="lp-step-img" src="guide-step3.png" alt="手順3：公式LINEにリンクを送る図"></div><a class="btn lp-line-btn" href="https://lin.ee/CgkOChp" target="_blank" rel="noopener">公式LINEを開く</a><p>送っていただいたリンクで、上田雄大のMuseとつながります。</p><div style="margin-top:14px; text-align:center;"><iframe src="https://www.youtube.com/embed/CB2UbONjnes" title="ニーズメイト紹介" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0; border-radius:12px; width:100%; max-width:270px; aspect-ratio:9/16;"></iframe></div></section>';
         }
         var INVITE_URL = "https://muse.ai/peer/accept#pc1.Cp8CCAEQ2qn8mNbFtwMaEH-7B9vUvUANlrlE2fIBGEEiEFaz6YO6nUr5ji31RNVr2Y4qIOmB1uDSw0JSXHeQX2RLcbYg0ZPz3SagZqRivJKvxUnHMMOOJjouqNDiYjcCrrDRCINwwt2iVfWf21-JMmPlgDapF16K2hBCSEh-AginxHUjBShDbDq-N2n1YUs95D0THFdHTUiDqKI01G3Oainm0Y66R1HfqaazKPTmGKEN1gBIqjbGtYFpcChPkuIrnlLAg5LiK55Sw6ZuE5aSnEgzjgqLjg53kuozpg44iNwogSnZhJdLinbnneqMfIfu5QOcEb5Af5D5WWzkaROfgAGQSCmltYWdlL2pwZWcYkhoggAEogAFiCnJlc3RyaWN0ZWQSQO_rSnUjX9SNEt92mQLlxlgcG3j3pvmOx1q_vISfWaD59cOH-Lxfc_RNEx3K2L_iBrF3bbIjaPEaQTC08MIIcwU";
         function inviteCopied(btn){
