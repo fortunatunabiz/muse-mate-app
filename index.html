@@ -1503,7 +1503,7 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
         var PAGE_SIZE = 50;
         var state = {
           q:"", band:"new", bandStart:10001, check:"unchecked",
-          filters:{ gender:"", ages:[], regions:[], prefs:[], industries:[], jobs:[], tags:[] },
+          filters:{ gender:"", ages:[], regions:[], prefs:[], industries:[], jobs:[], tags:[], mbti:[] },
           page:1
         };
         var filtered = LISTED;
@@ -1567,6 +1567,7 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
               var hit = f.tags.some(function(t){ return tg.indexOf(t) !== -1; });
               if(!hit) return false;
             }
+            if(!q && f.mbti.length && f.mbti.indexOf(String(m[23] || "").toUpperCase().slice(0,4)) === -1) return false;
             if(q){
               var hay = [m[0], m[2], m[3], m[4], m[7], m[8], m[9], m[10], m[11], m[12], m[13], m[14]].join(" ").toLowerCase();
               if(hay.indexOf(q) === -1) return false;
@@ -1750,11 +1751,17 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
               });
               return order.map(function(v){ return { value:v, count:map[v] }; })
                 .sort(function(a,b){ return b.count - a.count; }).slice(0, 20);
+            })() },
+          { key:"mbti", title:"MBTI", single:false, options: (function(){
+              var order = ["INTJ","INTP","ENTJ","ENTP","INFJ","INFP","ENFJ","ENFP","ISTJ","ISFJ","ESTJ","ESFJ","ISTP","ISFP","ESTP","ESFP"];
+              var counts = facetCounts(function(m){ return String(m[23] || "").toUpperCase().slice(0,4); });
+              var map = {}; counts.forEach(function(c){ map[c.value] = c.count; });
+              return order.map(function(v){ return { value:v, count:map[v] || 0 }; });
             })() }
         ];
         function activeFilterCount(){
           var f = state.filters;
-          return (f.gender ? 1 : 0) + f.ages.length + f.regions.length + f.prefs.length + f.industries.length + f.jobs.length + f.tags.length;
+          return (f.gender ? 1 : 0) + f.ages.length + f.regions.length + f.prefs.length + f.industries.length + f.jobs.length + f.tags.length + f.mbti.length;
         }
         function updateFilterCount(){
           var n = activeFilterCount();
@@ -1797,7 +1804,7 @@ nav.tabbar.show{ display:flex; flex-direction:column; }
         $("filterApply").addEventListener("click", closeFilter);
         $("filterOverlay").addEventListener("click", function(e){ if(e.target === this) closeFilter(); });
         $("filterClear").addEventListener("click", function(){
-          state.filters = { gender:"", ages:[], regions:[], prefs:[], industries:[], jobs:[], tags:[] };
+          state.filters = { gender:"", ages:[], regions:[], prefs:[], industries:[], jobs:[], tags:[], mbti:[] };
           renderFilterGroups();
           resetPageAndRender();
         });
